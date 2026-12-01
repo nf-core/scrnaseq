@@ -334,6 +334,10 @@ The `--cellranger_multi_barcodes` samplesheet is validated before Cell Ranger ru
 - Each row must define exactly one barcode ID field: `probe_barcode_ids`, `cmo_ids`, or `ocm_ids`.
 - Sample names and multiplexed sample IDs cannot contain whitespace.
 
+When several probe barcodes belong to the same biological sample, use one row and separate the IDs with `|`, for example `BC001|BC002|BC003|BC004` in `probe_barcode_ids`.
+
+If `multiplexed_sample_id` equals `sample`, the pipeline excludes that sample's per-sample raw and filtered matrices from downstream processing. Pooled matrices are retained when available. If Cell Ranger produces only a per-sample filtered matrix for that ID, no filtered matrix for that ID is passed downstream. Use a distinct `multiplexed_sample_id` to retain the per-sample matrices.
+
 > Please note that FFPE; CMO and OCM are mutually exclusive in the `cellranger/multi` module. Using more than one for a single sample will cause the module to fail.
 
 #### Additional reference data

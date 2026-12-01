@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update `cellranger` nf-core modules (`count`, `mkgtf`, `mkref`, `mkvdjref`, `multi`) to Cell Ranger 10.1.0, adapting the `cellranger/multi` call to its new per-library options interface ([#596](https://github.com/nf-core/scrnaseq/pull/596))
 - Document how to pass additional `kb count` options through `ext.args` in a custom configuration, with an example in the Kallisto/bustools usage section ([#167](https://github.com/nf-core/scrnaseq/issues/167)).
 - Document how to disable intron counting for Cell Ranger count and preserve the pipeline arguments ([#475](https://github.com/nf-core/scrnaseq/issues/475)).
+- Document usage with multiple `probe_barcode_id` ([#618](https://github.com/nf-core/scrnaseq/pull/618)).
 
 ### Fixes
 
@@ -168,7 +169,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Template update to v2.12 ([#298](https://github.com/nf-core/scrnaseq/pull/298)).
 - Fix that cellranger workflow couldn't be run and enable CI for this workflow ([#288](https://github.com/nf-core/scrnaseq/pull/288)).
-- Update modules ([#288](<>)https://github.com/nf-core/scrnaseq/pull/288).
+- Update modules ([#288]()https://github.com/nf-core/scrnaseq/pull/288).
 
 ## v2.5.0 - 2024-01-02
 

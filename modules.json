@@ -127,7 +127,7 @@
                     },
                     "star/starsolo": {
                         "branch": "master",
-                        "git_sha": "b4070340f85cc0822351c854733820811ac4339a",
+                        "git_sha": "bf86fafe56ce34225317ddcd54a3e7649462ec3b",
                         "installed_by": ["modules"]
                     },
                     "unzip": {

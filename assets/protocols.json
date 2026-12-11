@@ -71,6 +71,15 @@
         },
         "smartseq": {
             "protocol": "SmartSeq"
+        },
+        "GEXSCOPE-V2": {
+            "protocol": "CB_UMI_Complex",
+            "extra_args": "--soloCBposition 0_0_0_8 0_25_0_33 0_50_0_58 --soloUMIposition 0_60_0_71 --soloCBmatchWLtype EditDist_2",
+            "whitelist": [
+                "assets/whitelist/singleron_gexscope_v2_bc1.txt",
+                "assets/whitelist/singleron_gexscope_v2_bc2.txt",
+                "assets/whitelist/singleron_gexscope_v2_bc3.txt"
+            ]
         }
     },
     "kallisto": {

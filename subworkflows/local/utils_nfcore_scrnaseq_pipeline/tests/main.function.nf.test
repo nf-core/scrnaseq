@@ -119,4 +119,114 @@ nextflow_function {
             )
         }
     }
+
+    test("resolveBarcodeWhitelists - GEXSCOPE-V2 protocol gives its three whitelists in order") {
+        function "resolveBarcodeWhitelists"
+
+        when {
+            def entry = new groovy.json.JsonSlurper().parse(new File("${projectDir}/assets/protocols.json")).star['GEXSCOPE-V2']
+            function {
+                """
+                input[0] = null
+                input[1] = [ protocol: '${entry.protocol}', whitelist: ${entry.whitelist.collect { wl -> "'" + wl + "'" }} ]
+                input[2] = '${projectDir}'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.collect { wl -> new File(wl.toString()).name } == [
+                    'singleron_gexscope_v2_bc1.txt',
+                    'singleron_gexscope_v2_bc2.txt',
+                    'singleron_gexscope_v2_bc3.txt'
+                ] }
+            )
+        }
+    }
+
+    test("resolveBarcodeWhitelists - single protocol whitelist") {
+        function "resolveBarcodeWhitelists"
+
+        when {
+            function {
+                """
+                input[0] = null
+                input[1] = [ protocol: 'CB_UMI_Simple', whitelist: 'assets/whitelist/10x_V3_barcode_whitelist.txt.gz' ]
+                input[2] = '${projectDir}'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.collect { wl -> new File(wl.toString()).name } == ['10x_V3_barcode_whitelist.txt.gz'] }
+            )
+        }
+    }
+
+    test("resolveBarcodeWhitelists - --barcode_whitelist overrides the protocol, order kept") {
+        function "resolveBarcodeWhitelists"
+
+        when {
+            function {
+                """
+                input[0] = '${projectDir}/assets/whitelist/10x_V2_barcode_whitelist.txt.gz, ${projectDir}/assets/whitelist/10x_V1_barcode_whitelist.txt.gz'
+                input[1] = [ protocol: 'CB_UMI_Complex', whitelist: [ 'assets/whitelist/singleron_gexscope_v2_bc1.txt' ] ]
+                input[2] = '${projectDir}'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.collect { wl -> new File(wl.toString()).name } == [
+                    '10x_V2_barcode_whitelist.txt.gz',
+                    '10x_V1_barcode_whitelist.txt.gz'
+                ] }
+            )
+        }
+    }
+
+    test("resolveBarcodeWhitelists - no whitelist") {
+        function "resolveBarcodeWhitelists"
+
+        when {
+            function {
+                """
+                input[0] = null
+                input[1] = [ protocol: 'SmartSeq' ]
+                input[2] = '${projectDir}'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result == [] }
+            )
+        }
+    }
+
+    test("resolveBarcodeWhitelists - missing file fails") {
+        function "resolveBarcodeWhitelists"
+
+        when {
+            function {
+                """
+                input[0] = null
+                input[1] = [ protocol: 'CB_UMI_Complex', whitelist: [ 'assets/whitelist/does_not_exist.txt' ] ]
+                input[2] = '${projectDir}'
+                """
+            }
+        }
+
+        then {
+            assert function.failed
+        }
+    }
 }

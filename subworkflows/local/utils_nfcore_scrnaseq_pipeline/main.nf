@@ -411,6 +411,19 @@ def isStarIndexLegacy(genome, genomes, star_index) {
 }
 
 //
+// Barcode whitelist files in order: --barcode_whitelist (comma-separated) wins, else the protocol's whitelist(s).
+//
+def resolveBarcodeWhitelists(barcode_whitelist, protocol_config, project_dir) {
+    if (barcode_whitelist) {
+        return barcode_whitelist.toString().split(',').collect { whitelist -> file(whitelist.trim(), checkIfExists: true) }
+    }
+    if (protocol_config?.containsKey('whitelist')) {
+        return [protocol_config['whitelist']].flatten().collect { whitelist -> file("${project_dir}/${whitelist}", checkIfExists: true) }
+    }
+    return []
+}
+
+//
 // Exit pipeline if incorrect --genome key provided
 //
 def genomeExistsError() {

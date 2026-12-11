@@ -12,6 +12,7 @@ include { softwareVersionsToYAML                            } from '../subworkfl
 include { methodsDescriptionText                            } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { gtfSourceFixNeeded                                } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { isStarIndexLegacy                                 } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
+include { resolveBarcodeWhitelists                          } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { PREPARE_GENOME                                    } from '../subworkflows/local/prepare_genome'
 include { FASTQC_CHECK                                      } from '../subworkflows/local/fastqc'
 include { FASTQ_QUANT_KALLISTOBUSTOOLS                      } from '../subworkflows/nf-core/fastq_quant_kallistobustools'
@@ -63,19 +64,8 @@ workflow SCRNASEQ {
     ch_txp2gene             = txp2gene         ? file(txp2gene, checkIfExists: true)         : []
     ch_manifest             = channel.value(params.manifest ? file(params.manifest, checkIfExists: true) : [])
 
-    if (params.barcode_whitelist) {
-        // Parse multiple whitelist files in the supplied order.
-        ch_barcode_whitelist = params.barcode_whitelist.contains(',') ?
-            params.barcode_whitelist.split(',').collect { whitelist -> file(whitelist.trim(), checkIfExists: true) } :
-            file(params.barcode_whitelist, checkIfExists: true)
-    } else if (protocol_config.containsKey("whitelist")) {
-        ch_barcode_whitelist = file("$projectDir/${protocol_config['whitelist']}", checkIfExists: true)
-    } else {
-        ch_barcode_whitelist = []
-    }
-
     // Decompress each gzip file independently, then restore the original whitelist order.
-    whitelist_files = ch_barcode_whitelist instanceof List ? ch_barcode_whitelist : [ch_barcode_whitelist]
+    whitelist_files = resolveBarcodeWhitelists(params.barcode_whitelist, protocol_config, projectDir)
     ch_whitelist_files = channel.fromList(whitelist_files.withIndex().collect { whitelist, index ->
         [[id: "whitelist_${index}", order: index], whitelist]
     }).branch { whitelist ->

@@ -41,6 +41,9 @@
 * [StarSolo](https://www.biorxiv.org/content/10.1101/2021.05.05.442755v1)
   > Benjamin Kaminow, Dinar Yunusov, Alexander Dobin. STARsolo: accurate, fast and versatile mapping/quantification of single-cell and single-nucleus RNA-seq data. BioRxiv 2021.05.05.442755 (2021).
 
+- [CeleScope](https://github.com/singleron-RD/CeleScope)
+  > Singleron Biotechnologies. CeleScope: single-cell analysis pipelines for Singleron data. Source of the bundled Singleron GEXSCOPE-V2 barcode whitelists (MIT license).
+
 ## Software packaging/containerisation tools
 
 - [Anaconda](https://anaconda.com)

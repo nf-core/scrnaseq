@@ -54,7 +54,17 @@ For protocols that require a custom barcode whitelist, provide one file with `--
 ```
 
 > [!NOTE]
-> Please not that while the pipeline supports multiple barcode whitelists, this should only be used with `--aligner star` and the `CB_UMI_Complex` protocol.
+> Please note that while the pipeline supports multiple barcode whitelists, this should only be used with `--aligner star` and the `CB_UMI_Complex` protocol.
+
+### Singleron GEXSCOPE-V2
+
+Singleron GEXSCOPE-V2 libraries are supported with STARsolo through `--protocol GEXSCOPE-V2`, which sets the cell barcode and UMI positions and uses Singleron's three barcode whitelists, bundled from [CeleScope](https://github.com/singleron-RD/CeleScope).
+
+```bash
+--aligner star --protocol GEXSCOPE-V2
+```
+
+Read 1 holds the cell barcode and UMI and must be at least 72 bp long. CeleScope calls this chemistry `GEXSCOPE-V2` (`scopeV3.0.1` before CeleScope v2.3.0). An explicit `--barcode_whitelist` replaces the bundled whitelists and must then list three files.
 
 ## Aligning options
 
@@ -109,6 +119,7 @@ If the protocol is unknown to the pipeline, the value specified to `--protocol` 
 | 10x V4     | `10XV4`       | ✅         | ✅       | ✅       | ✅                | ❌             |
 | Drop-seq   | `dropseq`     | ❌         | ✅       | ✅       | ✅                | ❌             |
 | Smart-seq3 | `smartseq`    | ❌         | ❌       | ✅       | ✅                | ❌             |
+| Singleron  | `GEXSCOPE-V2` | ❌         | ❌       | ✅       | ❌                | ❌             |
 | auto       | `auto`        | ✅         | ❌       | ❌       | ❌                | ✅             |
 | custom     | custom string | ❌         | ✅       | ✅       | ✅                | ❌             |
 

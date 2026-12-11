@@ -66,6 +66,8 @@ Singleron GEXSCOPE-V2 libraries are supported with STARsolo through `--protocol 
 
 Read 1 holds the cell barcode and UMI and must be at least 72 bp long. CeleScope calls this chemistry `GEXSCOPE-V2` (`scopeV3.0.1` before CeleScope v2.3.0). An explicit `--barcode_whitelist` replaces the bundled whitelists and must then list three files.
 
+CeleScope counts `GeneFull_Ex50pAS` by default, while the pipeline default is `--star_feature Gene` (exons only); use `--star_feature GeneFull` for results closer to CeleScope and for single-nucleus data.
+
 ## Aligning options
 
 By default (i.e. `--aligner simpleaf`), the pipeline uses [piscem](https://github.com/COMBINE-lab/piscem) to perform pseudo-alignment of reads to the reference genome and [Alevin-fry](https://alevin-fry.readthedocs.io/en/latest/) to perform the downstream BAM-level quantification. Then QC reports are generated with [qcatch](https://github.com/COMBINE-lab/qcatch). You can disable qcatch QC with `--skip_qcatch`.

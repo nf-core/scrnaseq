@@ -34,4 +34,30 @@ nextflow_pipeline {
         }
     }
 
+    test("test-dataset_star_aligner_genefull") {
+
+        when {
+            params {
+                aligner      = 'star'
+                star_feature = 'GeneFull'
+                outdir       = "$outputDir"
+            }
+        }
+
+        then {
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            assert workflow.success
+            assertAll(
+                { assert path("$params.outdir/star/Sample_X/Sample_X.Solo.out/GeneFull/raw/matrix.mtx.gz").exists() },
+                { assert !path("$params.outdir/star/Sample_X/Sample_X.Solo.out/Gene").exists() },
+                { assert snapshot(
+                    removeFromYamlMap("$params.outdir/pipeline_info/nf_core_scrnaseq_software_mqc_versions.yml", "Workflow"),
+                    stable_path,
+                    stable_content
+                ).match() }
+            )
+        }
+    }
+
 }

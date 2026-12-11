@@ -236,7 +236,7 @@
                     "exists": true
                 },
                 "star_ignore_sjdbgtf": {
-                    "type": "string",
+                    "type": "boolean",
                     "description": "Ignore the SJDB GTF file."
                 },
                 "seq_center": {

@@ -194,7 +194,7 @@ workflow SCRNASEQ {
             ch_fastq,
             params.star_feature,
             protocol_config.get('extra_args', ""),
-            params.star_ignore_sjdbgtf ?: false,
+            params.star_ignore_sjdbgtf.toString().toBoolean(),
             ch_manifest
         )
         ch_multiqc_files = ch_multiqc_files.mix(STARSOLO.out.for_multiqc)

@@ -237,7 +237,7 @@
                 },
                 "star_ignore_sjdbgtf": {
                     "type": "boolean",
-                    "description": "Ignore the SJDB GTF file."
+                    "description": "Don't pass the GTF to STAR at alignment; use the splice junctions already in the STAR index. `--gtf` is still required."
                 },
                 "seq_center": {
                     "type": "string",

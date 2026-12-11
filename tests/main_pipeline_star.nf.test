@@ -60,4 +60,33 @@ nextflow_pipeline {
         }
     }
 
+    test("test-dataset_star_aligner_ignore_sjdbgtf") {
+
+        when {
+            params {
+                aligner             = 'star'
+                star_ignore_sjdbgtf = true
+                outdir              = "$outputDir"
+            }
+        }
+
+        then {
+            def stable_path = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_content = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            // STAR's Log.out records its command line on the line after this header
+            def log_lines = path("$params.outdir/star/Sample_X/Sample_X.Log.out").readLines()
+            def star_command = log_lines[log_lines.findIndexOf { line -> line.startsWith('##### Command Line:') } + 1]
+            assert workflow.success
+            assertAll(
+                { assert star_command.contains('--soloType') },
+                { assert !star_command.contains('--sjdbGTFfile') },
+                { assert snapshot(
+                    removeFromYamlMap("$params.outdir/pipeline_info/nf_core_scrnaseq_software_mqc_versions.yml", "Workflow"),
+                    stable_path,
+                    stable_content
+                ).match() }
+            )
+        }
+    }
+
 }

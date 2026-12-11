@@ -415,10 +415,10 @@ def isStarIndexLegacy(genome, genomes, star_index) {
 //
 def resolveBarcodeWhitelists(barcode_whitelist, protocol_config, project_dir) {
     if (barcode_whitelist) {
-        return barcode_whitelist.toString().split(',').collect { whitelist -> file(whitelist.trim(), checkIfExists: true) }
+        return barcode_whitelist.toString().split(',').collect { whitelist -> file(whitelist.trim(), checkIfExists: true) }.flatten()
     }
     if (protocol_config?.containsKey('whitelist')) {
-        return [protocol_config['whitelist']].flatten().collect { whitelist -> file("${project_dir}/${whitelist}", checkIfExists: true) }
+        return [protocol_config['whitelist']].flatten().collect { whitelist -> file("${project_dir}/${whitelist}", checkIfExists: true) }.flatten()
     }
     return []
 }

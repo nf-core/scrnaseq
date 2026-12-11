@@ -212,6 +212,31 @@ nextflow_function {
         }
     }
 
+    test("resolveBarcodeWhitelists - glob in --barcode_whitelist gives a flat list") {
+        function "resolveBarcodeWhitelists"
+
+        when {
+            function {
+                """
+                input[0] = '${projectDir}/assets/whitelist/singleron_gexscope_v2_bc*.txt'
+                input[1] = [ protocol: 'CB_UMI_Complex' ]
+                input[2] = '${projectDir}'
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert function.success },
+                { assert function.result.collect { wl -> new File(wl.toString()).name }.sort() == [
+                    'singleron_gexscope_v2_bc1.txt',
+                    'singleron_gexscope_v2_bc2.txt',
+                    'singleron_gexscope_v2_bc3.txt'
+                ] }
+            )
+        }
+    }
+
     test("resolveBarcodeWhitelists - missing file fails") {
         function "resolveBarcodeWhitelists"
 

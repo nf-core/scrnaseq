@@ -64,8 +64,8 @@ workflow SCRNASEQ {
     ch_txp2gene             = txp2gene         ? file(txp2gene, checkIfExists: true)         : []
     ch_manifest             = channel.value(params.manifest ? file(params.manifest, checkIfExists: true) : [])
 
-    // Decompress each gzip file independently, then restore the original whitelist order.
     whitelist_files = resolveBarcodeWhitelists(params.barcode_whitelist, protocol_config, projectDir)
+    // Decompress each gzip file independently, then restore the original whitelist order.
     ch_whitelist_files = channel.fromList(whitelist_files.withIndex().collect { whitelist, index ->
         [[id: "whitelist_${index}", order: index], whitelist]
     }).branch { whitelist ->

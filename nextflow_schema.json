@@ -236,8 +236,8 @@
                     "exists": true
                 },
                 "star_ignore_sjdbgtf": {
-                    "type": "string",
-                    "description": "Ignore the SJDB GTF file."
+                    "type": "boolean",
+                    "description": "Don't pass the GTF to STAR at alignment; use the splice junctions and gene annotation already in the STAR index, which must have been built with a GTF. Not supported with the legacy iGenomes STAR indices."
                 },
                 "seq_center": {
                     "type": "string",

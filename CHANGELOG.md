@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
+- Fix `--star_ignore_sjdbgtf`, which failed parameter validation as a boolean and crashed `STAR_STARSOLO` with a null path; it now runs STARsolo without `--sjdbGTFfile` ([#632](https://github.com/nf-core/scrnaseq/pull/632)).
 - Fix `--aligner star --star_feature GeneFull` by updating the `star/starsolo` module (its version is now reported as `starsolo`) and passing the GeneFull matrices downstream ([#628](https://github.com/nf-core/scrnaseq/pull/628)).
 - Require a supported `feature_type` on every input samplesheet row for `cellrangermulti` ([#461](https://github.com/nf-core/scrnaseq/issues/461)).
 - Pass `--gex_barcode_sample_assignment` to `CELLRANGER_MULTI`, so Cell Ranger applies the provided barcode-sample assignment instead of ignoring it, and add a pipeline test for it ([#615](https://github.com/nf-core/scrnaseq/pull/615)).

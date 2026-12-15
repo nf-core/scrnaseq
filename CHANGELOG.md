@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
+- Replace local `concat_h5ad` module with `anndata/concat` module from nf-core ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Replace local `mtx_to_h5ad` module with `custom/mtx2h5ad` module from nf-core ([#614](https://github.com/nf-core/scrnaseq/pull/614)).
 - Replace the local Kallisto subworkflow with `nf-core/fastq_quant_kallistobustools` and add a pipeline test for `--kb_workflow nac`. [#610](https://github.com/nf-core/scrnaseq/pull/610)
 - Replace the local STARsolo alignment module with the maintained nf-core `star/starsolo` module ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
@@ -30,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
+- Fix samplesheet metadata being empty (`nan`) in the combined h5ad files, because sample names did not match the samplesheet ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Fix `--star_ignore_sjdbgtf`, which failed parameter validation as a boolean and crashed `STAR_STARSOLO` with a null path; it now runs STARsolo without `--sjdbGTFfile` ([#632](https://github.com/nf-core/scrnaseq/pull/632)).
 - Fix `--aligner star --star_feature GeneFull` by updating the `star/starsolo` module (its version is now reported as `starsolo`) and passing the GeneFull matrices downstream ([#628](https://github.com/nf-core/scrnaseq/pull/628)).
 - Require a supported `feature_type` on every input samplesheet row for `cellrangermulti` ([#461](https://github.com/nf-core/scrnaseq/issues/461)).

@@ -256,6 +256,11 @@
         "content": [
             64,
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -1575,16 +1580,21 @@
                 "multiqc_general_stats.txt:md5,322c16b924c49f393b100debd15d9e16"
             ]
         ],
-        "timestamp": "2026-11-16T18:38:05.754591909",
+        "timestamp": "2026-12-15T15:19:00.356519351",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "test-dataset_cellrangermulti_barcode_sample_assignment_human": {
         "content": [
             26,
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -2016,16 +2026,21 @@
                 "multiqc_general_stats.txt:md5,2b8b856c6eab64c12cb36484582a4265"
             ]
         ],
-        "timestamp": "2026-11-26T15:23:47.104010439",
+        "timestamp": "2026-12-15T15:53:24.554747291",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "test-dataset_cellrangermulti_aligner_rat": {
         "content": [
             33,
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -2623,10 +2638,10 @@
                 "multiqc_general_stats.txt:md5,5496b8ed2f29e4210018b5a9f1b7dc18"
             ]
         ],
-        "timestamp": "2026-11-16T18:53:52.283929323",
+        "timestamp": "2026-12-15T15:34:50.425790615",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     }
 }

@@ -2,6 +2,11 @@
     "test-dataset_star_aligner_ignore_sjdbgtf": {
         "content": [
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -255,15 +260,20 @@
                 "Sample_Y_raw_matrix.seurat.rds:md5,1e366fa8c2ae00e91dc5b1f5101414ce"
             ]
         ],
-        "timestamp": "2026-12-11T21:00:00.119555",
+        "timestamp": "2026-12-15T00:50:40.172671019",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.8"
         }
     },
     "test-dataset_star_aligner": {
         "content": [
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -517,15 +527,20 @@
                 "Sample_Y_raw_matrix.seurat.rds:md5,1e366fa8c2ae00e91dc5b1f5101414ce"
             ]
         ],
-        "timestamp": "2026-11-16T19:18:12.545264537",
+        "timestamp": "2026-12-15T00:33:33.700572429",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "test-dataset_star_aligner_genefull": {
         "content": [
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -779,10 +794,10 @@
                 "Sample_Y_raw_matrix.seurat.rds:md5,4ae3423368855fbe0719b1c1022aaf2c"
             ]
         ],
-        "timestamp": "2026-12-11T12:01:33.906892",
+        "timestamp": "2026-12-15T00:42:07.18593228",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.8"
         }
     }
 }

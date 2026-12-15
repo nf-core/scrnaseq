@@ -3,6 +3,11 @@
         "content": [
             14,
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -292,10 +297,10 @@
                 "multiqc_general_stats.txt:md5,fd84f94100989affc666904a2f34c40c"
             ]
         ],
-        "timestamp": "2026-11-16T18:12:53.274655489",
+        "timestamp": "2026-12-15T14:27:21.847633056",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     }
 }

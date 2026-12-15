@@ -333,7 +333,7 @@ workflow SCRNASEQ {
     //
     H5AD_CONVERSION (
         ch_h5ads,
-        ch_input
+        params.aligner == "cellrangermulti" ? [] : ch_input
     )
 
     //

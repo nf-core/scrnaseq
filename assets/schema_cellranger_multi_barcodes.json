@@ -13,7 +13,7 @@
                 "errorMessage": "Sample name must be provided and cannot contain spaces"
             },
             "multiplexed_sample_id": {
-                "type": "string",
+                "type": ["string", "integer"],
                 "pattern": "^\\S+$",
                 "errorMessage": "Multiplexed sample ID must be provided and cannot contain spaces"
             },

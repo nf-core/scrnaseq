@@ -3,6 +3,11 @@
         "content": [
             19,
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -222,16 +227,21 @@
                 "multiqc_general_stats.txt:md5,dac8af62b04fd0880801f5d5c503c472"
             ]
         ],
-        "timestamp": "2026-11-16T19:07:47.886540486",
+        "timestamp": "2026-12-15T03:20:43.15091829",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     },
     "test-dataset_kallisto_nac": {
         "content": [
             19,
             {
+                "ANNDATA_CONCAT": {
+                    "anndata": "0.13.4",
+                    "pandas": "2.3.0",
+                    "python": "3.13.12"
+                },
                 "ANNDATA_CONVERT": {
                     "SeuratObject": "5.4.0",
                     "SingleCellExperiment": "1.32.0",
@@ -463,10 +473,10 @@
                 "multiqc_general_stats.txt:md5,dac8af62b04fd0880801f5d5c503c472"
             ]
         ],
-        "timestamp": "2026-11-17T16:20:02.554616961",
+        "timestamp": "2026-12-15T03:23:12.157951287",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.5"
+            "nextflow": "26.10.8"
         }
     }
 }

@@ -264,9 +264,18 @@ def validateCellrangerMultiVdjFeatureTypes(samplesheet) {
 }
 
 //
-// Validate cellranger_multi_barcodes samplesheet for uniqueness and conditional requirements
+// Validate cellranger_multi_barcodes samplesheet for required columns, uniqueness and conditional requirements
 //
 def validateCellrangerMultiBarcodes() {
+    // Check the required columns first: the JSON schema checks them too, but only when --validate_params is enabled
+    def requiredColumns = ['sample', 'multiplexed_sample_id', 'description']
+    def missingColumns = requiredColumns - file(params.cellranger_multi_barcodes).splitCsv(header: false, limit: 1)[0]
+    if (missingColumns) {
+        error("Please check cellranger_multi_barcodes samplesheet -> " +
+              "Missing required column(s): ${missingColumns.join(', ')}. " +
+              "The samplesheet must have the columns: ${requiredColumns.join(', ')}.")
+    }
+
     def cellranger_multi_barcodes = file(params.cellranger_multi_barcodes).splitCsv(header: true)
 
     // Get unique samples from input samplesheet for cross-validation

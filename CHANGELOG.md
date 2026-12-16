@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Document how to pass additional `kb count` options through `ext.args` in a custom configuration, with an example in the Kallisto/bustools usage section ([#167](https://github.com/nf-core/scrnaseq/issues/167)).
 - Document how to disable intron counting for Cell Ranger count and preserve the pipeline arguments ([#475](https://github.com/nf-core/scrnaseq/issues/475)).
 - Document usage with multiple `probe_barcode_id` ([#618](https://github.com/nf-core/scrnaseq/pull/618)).
-- Replace the local `PARSE_CELLRANGERMULTI_SAMPLESHEET` module and its `bin/check_cellrangermulti.py` script with channel operators in the `align_cellrangermulti` subworkflow. Its required-column check moves to `validateCellrangerMultiBarcodes()`, so it also runs with `--validate_params false` ([#640](https://github.com/nf-core/scrnaseq/pull/640)).
+- Replace the local `PARSE_CELLRANGERMULTI_SAMPLESHEET` module and its `bin/check_cellrangermulti.py` script with channel operators in the `align_cellrangermulti` subworkflow ([#640](https://github.com/nf-core/scrnaseq/pull/640)).
 
 ### Fixes
 

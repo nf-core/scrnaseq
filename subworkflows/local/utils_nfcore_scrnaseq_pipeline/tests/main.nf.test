@@ -426,4 +426,42 @@ nextflow_workflow {
             )
         }
     }
+
+    test("test-dataset_cellrangermulti_barcodes_missing_column_without_validate_params") {
+        tag "validation"
+        tag "cellranger/multi"
+        tag "initialisation"
+
+        when {
+            params {
+                aligner                   = 'cellrangermulti'
+                outdir                    = "${outputDir}/results_cellrangermulti_missing_column"
+                input                     = "${baseDir}/assets/cellrangermulti_samplesheet.csv"
+                cellranger_multi_barcodes = "${baseDir}/assets/cellranger_barcodes_test_missing_column.csv"
+                protocol                  = 'auto'
+                skip_cellbender           = true
+            }
+            workflow {
+                """
+                input[0] = false  // version
+                input[1] = false  // validate_params: the JSON schema is not checked, so the pipeline has to catch it
+                input[2] = false  // monochrome_logs
+                input[3] = []     // nextflow_cli_args
+                input[4] = params.outdir
+                input[5] = params.input
+                input[6] = false  // help
+                input[7] = false  // help_full
+                input[8] = false  // show_hidden
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert !workflow.success },
+                { assert workflow.failed },
+                { assert (workflow.stdout + workflow.stderr).any { it.contains("Missing required column(s): description") } }
+            )
+        }
+    }
 }

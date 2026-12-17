@@ -18,7 +18,7 @@ include { FASTQC_CHECK                                      } from '../subworkfl
 include { FASTQ_QUANT_KALLISTOBUSTOOLS                      } from '../subworkflows/nf-core/fastq_quant_kallistobustools'
 include { SIMPLEAF                                          } from '../subworkflows/local/simpleaf'
 include { STARSOLO                                          } from '../subworkflows/local/starsolo'
-include { CELLRANGER_ALIGN                                  } from "../subworkflows/local/align_cellranger"
+include { FASTQ_ALIGN_CELLRANGER                            } from "../subworkflows/nf-core/fastq_align_cellranger"
 include { CELLRANGER_MULTI_ALIGN                            } from "../subworkflows/local/align_cellrangermulti"
 include { CELLRANGERARC_ALIGN                               } from "../subworkflows/local/align_cellrangerarc"
 include { H5AD_REMOVEBACKGROUND_BARCODES_CELLBENDER_ANNDATA } from '../subworkflows/nf-core/h5ad_removebackground_barcodes_cellbender_anndata'
@@ -203,16 +203,28 @@ workflow SCRNASEQ {
 
     // Run cellranger pipeline
     if (params.aligner == "cellranger") {
-        CELLRANGER_ALIGN(
-            ch_genome_fasta,
+        assert ch_cellranger_index || (fasta && (gtf || gff)):
+            "Must provide either a cellranger index or both a fasta file ('--fasta') and a gtf ('--gtf') or gff ('--gff') file."
+
+        ch_cellranger_reads = ch_fastq.map { meta, reads ->
+            tuple(meta + [chemistry: protocol_config['protocol'], gem: meta.id, samples: [meta.id]], reads)
+        }
+        FASTQ_ALIGN_CELLRANGER(
+            ch_cellranger_reads,
+            ch_cellranger_index ? [] : ch_genome_fasta.map { meta, fasta_file -> tuple(meta + [id: 'cellranger'], fasta_file) },
             ch_genome_gtf,
-            ch_cellranger_index,
-            ch_fastq,
-            protocol_config['protocol']
+            ch_cellranger_index
         )
-        ch_mtx_matrices = ch_mtx_matrices.mix( CELLRANGER_ALIGN.out.cellranger_matrices_raw, CELLRANGER_ALIGN.out.cellranger_matrices_filtered )
-        ch_multiqc_files = ch_multiqc_files.mix(CELLRANGER_ALIGN.out.cellranger_out.map {
-            _meta, outs -> outs.findAll{ summary -> summary.name == "web_summary.html"}
+        // The converter reads the HDF5 matrices from the full Cell Ranger output.
+        ch_mtx_matrices = ch_mtx_matrices.mix(FASTQ_ALIGN_CELLRANGER.out.outs.flatMap { meta, outs ->
+            (outs instanceof List ? outs : [outs])
+                .findAll { output_file -> output_file.name in ['raw_feature_bc_matrix.h5', 'filtered_feature_bc_matrix.h5'] }
+                .collect { matrix ->
+                    tuple(meta + [input_type: matrix.name.startsWith('raw_') ? 'raw' : 'filtered'], [matrix])
+                }
+        })
+        ch_multiqc_files = ch_multiqc_files.mix(FASTQ_ALIGN_CELLRANGER.out.outs.map {
+            _meta, outs -> outs.findAll { summary -> summary.name == "web_summary.html" }
         })
     }
 

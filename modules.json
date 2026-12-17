@@ -10,6 +10,11 @@
                         "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
                         "installed_by": ["h5ad_removebackground_barcodes_cellbender_anndata"]
                     },
+                    "anndata/concat": {
+                        "branch": "master",
+                        "git_sha": "94a0d0295623da794d3daeaadcad7b22b0d77c0c",
+                        "installed_by": ["modules"]
+                    },
                     "anndata/convert": {
                         "branch": "master",
                         "git_sha": "1fcb7c7e29750bd6d1e67663a4bd035d51e92777",
@@ -63,6 +68,11 @@
                     "custom/gtffilter": {
                         "branch": "master",
                         "git_sha": "d95d53e0355903a16d2d7c2d54134591c5aa4467",
+                        "installed_by": ["modules"]
+                    },
+                    "custom/mtx2h5ad": {
+                        "branch": "master",
+                        "git_sha": "7df7b960fcccb63920a369ee817b26f3893d5b42",
                         "installed_by": ["modules"]
                     },
                     "fastqc": {
@@ -122,7 +132,7 @@
                     },
                     "star/starsolo": {
                         "branch": "master",
-                        "git_sha": "b4070340f85cc0822351c854733820811ac4339a",
+                        "git_sha": "bf86fafe56ce34225317ddcd54a3e7649462ec3b",
                         "installed_by": ["modules"]
                     },
                     "unzip": {

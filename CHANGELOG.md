@@ -10,11 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add the `--gff` parameter to allow the user to specify a GFF file as a reference (instead of a GTF file) ([#451](https://github.com/nf-core/scrnaseq/pull/451))
 - Allow multiple custom barcode whitelist files with `--barcode_whitelist`, supplied as a comma-separated list ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
 - Support STARsolo Smart-seq input through `--manifest`, a tab-separated file listing read 1, read 2, and cell ID for each cell ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
+- Add the Singleron `GEXSCOPE-V2` protocol for STARsolo (`--protocol GEXSCOPE-V2`), with Singleron's barcode whitelists bundled ([#627](https://github.com/nf-core/scrnaseq/pull/627)).
 - Add json schema validation for `cellrangerarc` aligner ([#584](https://github.com/nf-core/scrnaseq/pull/584)).
 - Add `vdj_t`, `vdj_t_gd` and `vdj_b` samplesheet `feature_type` values for `cellrangermulti`, so T cell (alpha/beta), T cell (gamma/delta) and B cell V(D)J libraries of the same sample are passed to Cell Ranger as separate `VDJ-T`, `VDJ-T-GD` and `VDJ-B` libraries. `vdj_t_gd` requires `--vdj_inner_enrichment_primers`, and a sample cannot combine `vdj` with the chain-specific types ([#595](https://github.com/nf-core/scrnaseq/pull/595))
 
 ### Chore
 
+- Replace local `concat_h5ad` module with `anndata/concat` module from nf-core ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
+- Replace local `mtx_to_h5ad` module with `custom/mtx2h5ad` module from nf-core ([#614](https://github.com/nf-core/scrnaseq/pull/614)).
 - Replace the local Kallisto subworkflow with `nf-core/fastq_quant_kallistobustools` and add a pipeline test for `--kb_workflow nac`. [#610](https://github.com/nf-core/scrnaseq/pull/610)
 - Replace the local STARsolo alignment module with the maintained nf-core `star/starsolo` module ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
 - Bump the `nf-schema` plugin from `2.5.1` to `2.8.0`, so that `pattern` validation of samplesheet paths on proxy filesystems (e.g. `lamin://`) is retried against the resolved real path, and require Nextflow `26.04.9` or later to include the latest 26.04 bugfixes (see [nf-schema#217](https://github.com/nextflow-io/nf-schema/issues/217); [#573](https://github.com/nf-core/scrnaseq/pull/573))
@@ -24,9 +27,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update `cellranger` nf-core modules (`count`, `mkgtf`, `mkref`, `mkvdjref`, `multi`) to Cell Ranger 10.1.0, adapting the `cellranger/multi` call to its new per-library options interface ([#596](https://github.com/nf-core/scrnaseq/pull/596))
 - Document how to pass additional `kb count` options through `ext.args` in a custom configuration, with an example in the Kallisto/bustools usage section ([#167](https://github.com/nf-core/scrnaseq/issues/167)).
 - Document how to disable intron counting for Cell Ranger count and preserve the pipeline arguments ([#475](https://github.com/nf-core/scrnaseq/issues/475)).
+- Document usage with multiple `probe_barcode_id` ([#618](https://github.com/nf-core/scrnaseq/pull/618)).
+- Replace the local `PARSE_CELLRANGERMULTI_SAMPLESHEET` module and its `bin/check_cellrangermulti.py` script with channel operators in the `align_cellrangermulti` subworkflow ([#640](https://github.com/nf-core/scrnaseq/pull/640)).
 
 ### Fixes
 
+- Fix samplesheet metadata being empty (`nan`) in the combined h5ad files, because sample names did not match the samplesheet ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
+- Fix `--star_ignore_sjdbgtf`, which failed parameter validation as a boolean and crashed `STAR_STARSOLO` with a null path; it now runs STARsolo without `--sjdbGTFfile` ([#632](https://github.com/nf-core/scrnaseq/pull/632)).
+- Fix `--aligner star --star_feature GeneFull` by updating the `star/starsolo` module (its version is now reported as `starsolo`) and passing the GeneFull matrices downstream ([#628](https://github.com/nf-core/scrnaseq/pull/628)).
+- Require a supported `feature_type` on every input samplesheet row for `cellrangermulti` ([#461](https://github.com/nf-core/scrnaseq/issues/461)).
+- Pass `--gex_barcode_sample_assignment` to `CELLRANGER_MULTI`, so Cell Ranger applies the provided barcode-sample assignment instead of ignoring it, and add a pipeline test for it ([#615](https://github.com/nf-core/scrnaseq/pull/615)).
 - Add more input validation warnings so that the pipeline rejects conflicting `expected_cells` or `seq_center` values in grouped sample rows ([#603](https://github.com/nf-core/scrnaseq/issues/603)).
 - Fix nf-test discovery of cellrangermulti pipeline tests by separating initialization workflow tests and consolidating the V(D)J pipeline test ([#600](https://github.com/nf-core/scrnaseq/issues/600))
 - Fix `--cellranger_index` failing before `CELLRANGER_COUNT`, `CELLRANGERARC_COUNT` and `CELLRANGER_MULTI` start, by passing the index as the `[ meta, reference ]` tuple the modules expect ([#596](https://github.com/nf-core/scrnaseq/pull/596))
@@ -34,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Increase runtime limits for cellbender and cellranger in `conf/modules.config` to avoid template updates resetting these limits ([#275](https://github.com/nf-core/scrnaseq/issues/275))
 - Fix pipeline attempts to access igenomes buckets even with `--igenomes_ignore=true` [#568](https://github.com/nf-core/scrnaseq/issues/568)
 - Fix `CELLRANGERARC_MKREF` failing with `Missing output file(s) ... expected` when building a reference from a user-supplied `--cellrangerarc_config`: the reference directory is now named after `--cellrangerarc_reference` (which must match the `genome` entry of the config) instead of expecting an extra `_reference` suffix. The default name for pipeline-generated configs (`cellrangerarc_reference`) is unchanged ([#574](https://github.com/nf-core/scrnaseq/issues/574))
+- Fix `cellrangermulti` sending the CMO, OCM or probe barcode file to the wrong sample (or to none) when a sample name contains `_cmo`, `_ocm` or `_frna` ([#640](https://github.com/nf-core/scrnaseq/pull/640)).
 
 ## v4.2.0 - 2026-07-03
 
@@ -166,7 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Template update to v2.12 ([#298](https://github.com/nf-core/scrnaseq/pull/298)).
 - Fix that cellranger workflow couldn't be run and enable CI for this workflow ([#288](https://github.com/nf-core/scrnaseq/pull/288)).
-- Update modules ([#288](<>)https://github.com/nf-core/scrnaseq/pull/288).
+- Update modules ([#288](https://github.com/nf-core/scrnaseq/pull/288)).
 
 ## v2.5.0 - 2024-01-02
 

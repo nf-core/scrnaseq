@@ -3,7 +3,7 @@ import groovy.json.JsonSlurper
 
 class Utils {
     // Retrieve the aligner-specific protocol based on the specified protocol.
-    // Returns a map ["protocol": protocol, "extra_args": <extra args>, "whitelist": <path to whitelist>]
+    // Returns a map ["protocol": protocol, "extra_args": <extra args>, "whitelist": <path or list of paths>]
     // extra_args and whitelist are optional.
     public static Map getProtocol(workflow, log, aligner, protocol) {
         def jsonSlurper = new JsonSlurper()

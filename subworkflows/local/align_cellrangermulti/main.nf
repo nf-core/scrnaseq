@@ -5,7 +5,6 @@ include { CELLRANGER_MKGTF                  } from "../../../modules/nf-core/cel
 include { CELLRANGER_MKREF                  } from "../../../modules/nf-core/cellranger/mkref/main.nf"
 include { CELLRANGER_MKVDJREF               } from "../../../modules/nf-core/cellranger/mkvdjref/main.nf"
 include { CELLRANGER_MULTI                  } from "../../../modules/nf-core/cellranger/multi/main.nf"
-include { PARSE_CELLRANGERMULTI_SAMPLESHEET } from "../../../modules/local/parse_cellrangermulti_samplesheet"
 
 // Define workflow to subset and index a genome region fasta file
 workflow CELLRANGER_MULTI_ALIGN {
@@ -78,8 +77,8 @@ workflow CELLRANGER_MULTI_ALIGN {
 
             //
             // Here, we parse the received cellranger multi barcodes samplesheet.
-            // We first use the get the PARSE_CELLRANGERMULTI_SAMPLESHEET module to check it and guarantee structure
-            // and also split it to have one fnra/cmo/ocm .csv for each sample.
+            // It was already checked in PIPELINE_INITIALISATION, so here we only
+            // split it to have one frna/cmo/ocm .csv for each sample.
             //
             // The selection of the GEX fastqs is because samples are always expected to have at least GEX data.
             // Then, using "combined" map, which means, the "additional barcode information" of each sample, we then,
@@ -94,12 +93,10 @@ workflow CELLRANGER_MULTI_ALIGN {
             // samples using CMOs, even if wrongly/repeated, but just to guarantee FIFO is working.
             //
 
-            PARSE_CELLRANGERMULTI_SAMPLESHEET( ch_multi_samplesheet )
-
             // CMO
             ch_grouped_fastq.gex
             .map{ pair -> [pair[0].id] }
-            .concat( PARSE_CELLRANGERMULTI_SAMPLESHEET.out.cmo.flatten().map { csv -> [ "${csv.baseName}" - "_cmo", csv ] } )
+            .concat( split_barcodes_per_sample( ch_multi_samplesheet, 'cmo_ids', 'cmo_ids' ) )
             .groupTuple()
             .map { grp -> if ( grp.size() == 2 ) { grp[1] } else { [] } } // a correct tuple from snippet will have: [ sample, cmo.csv ]
             .set { ch_cmo_barcode_csv }
@@ -107,7 +104,7 @@ workflow CELLRANGER_MULTI_ALIGN {
             // OCM
             ch_grouped_fastq.gex
             .map{ pair -> [pair[0].id] }
-            .concat( PARSE_CELLRANGERMULTI_SAMPLESHEET.out.ocm.flatten().map { csv -> [ "${csv.baseName}" - "_ocm", csv ] } )
+            .concat( split_barcodes_per_sample( ch_multi_samplesheet, 'ocm_ids', 'ocm_barcode_ids' ) )
             .groupTuple()
             .map { grp -> if ( grp.size() == 2 ) { grp[1] } else { [] } } // a correct tuple from snippet will have: [ sample, ocm.csv ]
             .set { ch_ocm_barcode_csv }
@@ -115,7 +112,7 @@ workflow CELLRANGER_MULTI_ALIGN {
             // FRNA
             ch_grouped_fastq.gex
             .map{ pair -> [pair[0].id] }
-            .concat( PARSE_CELLRANGERMULTI_SAMPLESHEET.out.frna.flatten().map { csv -> [ "${csv.baseName}" - "_frna", csv ] } )
+            .concat( split_barcodes_per_sample( ch_multi_samplesheet, 'probe_barcode_ids', 'probe_barcode_ids' ) )
             .groupTuple()
             .map { grp -> if ( grp.size() == 2 ) { grp[1] } else { [] } } // a correct tuple from snippet will have: [ sample, frna.csv ]
             .set { ch_frna_sample_csv }
@@ -225,7 +222,7 @@ workflow CELLRANGER_MULTI_ALIGN {
             ch_beam_control_panel_csv,
             ch_gex_cmo_set,
             ch_cmo_barcode_csv,
-            [],
+            ch_gex_barcodes,
             ch_frna_sample_csv,
             ch_ocm_barcode_csv,
             params.skip_cellranger_renaming
@@ -280,4 +277,24 @@ def parse_demultiplexed_output_channels(in_ch, pattern) {
         .groupTuple( by: 0 ) // group it back as one file collection per sample
 
     return out_ch
+}
+
+//
+// Split the cellranger multi barcodes samplesheet into one .csv per sample with the given barcode column,
+// in the format of the [samples] section of the cellranger multi config. Emits [ sample, csv ]
+//
+def split_barcodes_per_sample(barcodes_samplesheet, column, header) {
+    return channel.fromPath(barcodes_samplesheet)
+        .splitCsv(header: true, strip: true, quote: '"')
+        .filter { row -> row[column] }
+        .map { row ->
+            // quote fields that contain a comma or a double quote
+            def fields = [ row.multiplexed_sample_id, row[column], row.description ].collect { field ->
+                field =~ /[",]/ ? '"' + field.replace('"', '""') + '"' : field
+            }
+            [ row.sample, fields.join(',') ]
+        }
+        .groupTuple()
+        .collectFile { sample, lines -> [ "${column}_${sample}.csv", ([ "sample_id,${header},description" ] + lines).join('\n') + '\n' ] }
+        .map { csv -> [ csv.baseName - "${column}_", csv ] } // the name starts with the column, so removing it leaves the sample
 }

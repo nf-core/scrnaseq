@@ -26,6 +26,12 @@ workflow STARSOLO {
 
     assert gtf: "Must provide a gtf file ('--gtf') for STARSOLO"
 
+    assert !(star_ignore_sjdbgtf && star_index_legacy):
+        "'--star_ignore_sjdbgtf' cannot be used with a legacy iGenomes STAR index: STAR needs the GTF to rebuild its annotation tables"
+
+    // The first of Gene/GeneFull in star_feature provides the count matrices
+    def count_feature = star_feature.tokenize(' ').find { feature -> feature in ['Gene', 'GeneFull'] }
+
     /*
     * Build STAR index if not supplied, or upgrade legacy iGenomes metadata when requested
     */
@@ -73,18 +79,21 @@ workflow STARSOLO {
         ch_solotype_fastq,
         barcode_whitelist,
         ch_star_index,
-        star_ignore_sjdbgtf ? [] : gtf,
+        star_ignore_sjdbgtf ? [[:], []] : gtf,
         channel.value([[],[]])
     )
 
-    raw_counts = STAR_STARSOLO.out.raw_counts
+    def ch_raw_counts      = count_feature == 'GeneFull' ? STAR_STARSOLO.out.raw_genefull : STAR_STARSOLO.out.raw_counts
+    def ch_filtered_counts = count_feature == 'GeneFull' ? STAR_STARSOLO.out.filtered_genefull : STAR_STARSOLO.out.filtered_counts
+
+    raw_counts = ch_raw_counts
         .join(STAR_STARSOLO.out.raw_velocyto, remainder: true)
         .map{
             meta, count, velocity ->
                 [meta + [input_type: 'raw'], velocity ? [count, velocity] : [count]]
         }
 
-    filtered_counts = STAR_STARSOLO.out.filtered_counts
+    filtered_counts = ch_filtered_counts
         .join(STAR_STARSOLO.out.filtered_velocyto, remainder: true)
         .map{ meta, count, velocity ->
             [meta + [input_type: 'filtered'], velocity ? [count, velocity] : [count]]

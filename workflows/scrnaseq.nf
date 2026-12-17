@@ -3,14 +3,16 @@
     IMPORT MODULES / SUBWORKFLOWS / FUNCTIONS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
+include { CUSTOM_MTX2H5AD                                   } from '../modules/nf-core/custom/mtx2h5ad'
 include { MULTIQC                                           } from '../modules/nf-core/multiqc/main'
-include { GUNZIP as GUNZIP_WHITELIST                         } from '../modules/nf-core/gunzip/main'
+include { GUNZIP as GUNZIP_WHITELIST                        } from '../modules/nf-core/gunzip/main'
 include { paramsSummaryMap                                  } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc                              } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { softwareVersionsToYAML                            } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText                            } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { gtfSourceFixNeeded                                } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { isStarIndexLegacy                                 } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
+include { resolveBarcodeWhitelists                          } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { PREPARE_GENOME                                    } from '../subworkflows/local/prepare_genome'
 include { FASTQC_CHECK                                      } from '../subworkflows/local/fastqc'
 include { FASTQ_QUANT_KALLISTOBUSTOOLS                      } from '../subworkflows/nf-core/fastq_quant_kallistobustools'
@@ -19,7 +21,6 @@ include { STARSOLO                                          } from '../subworkfl
 include { CELLRANGER_ALIGN                                  } from "../subworkflows/local/align_cellranger"
 include { CELLRANGER_MULTI_ALIGN                            } from "../subworkflows/local/align_cellrangermulti"
 include { CELLRANGERARC_ALIGN                               } from "../subworkflows/local/align_cellrangerarc"
-include { MTX_TO_H5AD                                       } from '../modules/local/mtx_to_h5ad'
 include { H5AD_REMOVEBACKGROUND_BARCODES_CELLBENDER_ANNDATA } from '../subworkflows/nf-core/h5ad_removebackground_barcodes_cellbender_anndata'
 include { H5AD_CONVERSION                                   } from '../subworkflows/local/h5ad_conversion'
 
@@ -63,19 +64,8 @@ workflow SCRNASEQ {
     ch_txp2gene             = txp2gene         ? file(txp2gene, checkIfExists: true)         : []
     ch_manifest             = channel.value(params.manifest ? file(params.manifest, checkIfExists: true) : [])
 
-    if (params.barcode_whitelist) {
-        // Parse multiple whitelist files in the supplied order.
-        ch_barcode_whitelist = params.barcode_whitelist.contains(',') ?
-            params.barcode_whitelist.split(',').collect { whitelist -> file(whitelist.trim(), checkIfExists: true) } :
-            file(params.barcode_whitelist, checkIfExists: true)
-    } else if (protocol_config.containsKey("whitelist")) {
-        ch_barcode_whitelist = file("$projectDir/${protocol_config['whitelist']}", checkIfExists: true)
-    } else {
-        ch_barcode_whitelist = []
-    }
-
+    whitelist_files = resolveBarcodeWhitelists(params.barcode_whitelist, protocol_config, projectDir)
     // Decompress each gzip file independently, then restore the original whitelist order.
-    whitelist_files = ch_barcode_whitelist instanceof List ? ch_barcode_whitelist : [ch_barcode_whitelist]
     ch_whitelist_files = channel.fromList(whitelist_files.withIndex().collect { whitelist, index ->
         [[id: "whitelist_${index}", order: index], whitelist]
     }).branch { whitelist ->
@@ -204,7 +194,7 @@ workflow SCRNASEQ {
             ch_fastq,
             params.star_feature,
             protocol_config.get('extra_args', ""),
-            params.star_ignore_sjdbgtf ?: false,
+            params.star_ignore_sjdbgtf.toString().toBoolean(),
             ch_manifest
         )
         ch_multiqc_files = ch_multiqc_files.mix(STARSOLO.out.for_multiqc)
@@ -314,14 +304,14 @@ workflow SCRNASEQ {
     //
     // MODULE: Convert mtx matrices to h5ad
     //
-    MTX_TO_H5AD (
-        ch_mtx_matrices,
+    CUSTOM_MTX2H5AD (
+        ch_mtx_matrices.map { meta, mtx ->
+            [meta, mtx, meta.input_type] },
         ch_txp2gene,
-        star_index ?: [],
-        params.aligner
+        params.aligner,
+        params.kb_workflow
     )
-    ch_versions = ch_versions.mix(MTX_TO_H5AD.out.versions.first())
-    ch_h5ads = MTX_TO_H5AD.out.h5ad
+    ch_h5ads = CUSTOM_MTX2H5AD.out.h5ad
 
     //
     // SUBWORKFLOW: Run cellbender remove background subworkflow
@@ -343,7 +333,7 @@ workflow SCRNASEQ {
     //
     H5AD_CONVERSION (
         ch_h5ads,
-        ch_input
+        params.aligner == "cellrangermulti" ? [] : ch_input
     )
 
     //

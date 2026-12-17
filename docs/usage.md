@@ -54,7 +54,19 @@ For protocols that require a custom barcode whitelist, provide one file with `--
 ```
 
 > [!NOTE]
-> Please not that while the pipeline supports multiple barcode whitelists, this should only be used with `--aligner star` and the `CB_UMI_Complex` protocol.
+> Please note that while the pipeline supports multiple barcode whitelists, this should only be used with `--aligner star` and the `CB_UMI_Complex` protocol.
+
+### Singleron GEXSCOPE-V2
+
+Singleron GEXSCOPE-V2 libraries are supported with STARsolo through `--protocol GEXSCOPE-V2`, which sets the cell barcode and UMI positions and uses Singleron's three barcode whitelists, bundled from [CeleScope](https://github.com/singleron-RD/CeleScope).
+
+```bash
+--aligner star --protocol GEXSCOPE-V2
+```
+
+Read 1 holds the cell barcode and UMI and must be at least 72 bp long. CeleScope calls this chemistry `GEXSCOPE-V2` (`scopeV3.0.1` before CeleScope v2.3.0). An explicit `--barcode_whitelist` replaces the bundled whitelists and must then list three files.
+
+CeleScope counts `GeneFull_Ex50pAS` by default, while the pipeline default is `--star_feature Gene` (exons only); use `--star_feature GeneFull` for results closer to CeleScope and for single-nucleus data.
 
 ## Aligning options
 
@@ -109,6 +121,7 @@ If the protocol is unknown to the pipeline, the value specified to `--protocol` 
 | 10x V4     | `10XV4`       | ✅         | ✅       | ✅       | ✅                | ❌             |
 | Drop-seq   | `dropseq`     | ❌         | ✅       | ✅       | ✅                | ❌             |
 | Smart-seq3 | `smartseq`    | ❌         | ❌       | ✅       | ✅                | ❌             |
+| Singleron  | `GEXSCOPE-V2` | ❌         | ❌       | ✅       | ❌                | ❌             |
 | auto       | `auto`        | ✅         | ❌       | ❌       | ❌                | ✅             |
 | custom     | custom string | ❌         | ✅       | ✅       | ✅                | ❌             |
 
@@ -301,7 +314,9 @@ If your data already follows the expected naming convention, you can deactivate 
 
 #### Sample sheet definition
 
-If you are using cellranger-multi you have to add the column _feature_type_ to indicate which of the Feature Barcode Technology your data corresponds to:
+For `--aligner cellrangermulti`, the samplesheet must contain a non-empty `feature_type` value on every row.
+The pipeline validates these values against a dedicated samplesheet schema before it creates the input channels.
+The supported values identify the library type:
 
 | feature_type | description                                                            |
 | ------------ | ---------------------------------------------------------------------- |
@@ -331,6 +346,10 @@ The `--cellranger_multi_barcodes` samplesheet is validated before Cell Ranger ru
 - `multiplexed_sample_id` values must be unique.
 - Each row must define exactly one barcode ID field: `probe_barcode_ids`, `cmo_ids`, or `ocm_ids`.
 - Sample names and multiplexed sample IDs cannot contain whitespace.
+
+When several probe barcodes belong to the same biological sample, use one row and separate the IDs with `|`, for example `BC001|BC002|BC003|BC004` in `probe_barcode_ids`.
+
+If `multiplexed_sample_id` equals `sample`, the pipeline excludes that sample's per-sample raw and filtered matrices from downstream processing. Pooled matrices are retained when available. If Cell Ranger produces only a per-sample filtered matrix for that ID, no filtered matrix for that ID is passed downstream. Use a distinct `multiplexed_sample_id` to retain the per-sample matrices.
 
 > Please note that FFPE; CMO and OCM are mutually exclusive in the `cellranger/multi` module. Using more than one for a single sample will cause the module to fail.
 

@@ -28,17 +28,17 @@
                     "cellranger/count": {
                         "branch": "master",
                         "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
-                        "installed_by": ["modules"]
+                        "installed_by": ["fastq_align_cellranger", "modules"]
                     },
                     "cellranger/mkgtf": {
                         "branch": "master",
                         "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
-                        "installed_by": ["modules"]
+                        "installed_by": ["fastq_align_cellranger", "modules"]
                     },
                     "cellranger/mkref": {
                         "branch": "master",
                         "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
-                        "installed_by": ["modules"]
+                        "installed_by": ["fastq_align_cellranger", "modules"]
                     },
                     "cellranger/mkvdjref": {
                         "branch": "master",
@@ -144,6 +144,12 @@
             },
             "subworkflows": {
                 "nf-core": {
+                    "fastq_align_cellranger": {
+                        "branch": "master",
+                        "git_sha": "f5ba9c0003a1670ad8da0dbdbb7cfae5c5d480bd",
+                        "installed_by": ["subworkflows"],
+                        "patch": "subworkflows/nf-core/fastq_align_cellranger/fastq_align_cellranger.diff"
+                    },
                     "fastq_quant_kallistobustools": {
                         "branch": "master",
                         "git_sha": "4091d2d945b46c49c432b1c2d99eec1e31c6d021",

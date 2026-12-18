@@ -254,7 +254,7 @@
     },
     "test-dataset_cellrangermulti_aligner_human": {
         "content": [
-            64,
+            63,
             {
                 "ANNDATA_CONCAT": {
                     "anndata": "0.13.4",
@@ -1580,7 +1580,7 @@
                 "multiqc_general_stats.txt:md5,322c16b924c49f393b100debd15d9e16"
             ]
         ],
-        "timestamp": "2026-12-15T15:19:00.356519351",
+        "timestamp": "2026-12-16T15:15:51.969266696",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -1588,7 +1588,7 @@
     },
     "test-dataset_cellrangermulti_barcode_sample_assignment_human": {
         "content": [
-            26,
+            25,
             {
                 "ANNDATA_CONCAT": {
                     "anndata": "0.13.4",
@@ -2026,7 +2026,7 @@
                 "multiqc_general_stats.txt:md5,2b8b856c6eab64c12cb36484582a4265"
             ]
         ],
-        "timestamp": "2026-12-15T15:53:24.554747291",
+        "timestamp": "2026-12-16T15:47:41.30421397",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"
@@ -2034,7 +2034,7 @@
     },
     "test-dataset_cellrangermulti_aligner_rat": {
         "content": [
-            33,
+            32,
             {
                 "ANNDATA_CONCAT": {
                     "anndata": "0.13.4",
@@ -2638,7 +2638,7 @@
                 "multiqc_general_stats.txt:md5,5496b8ed2f29e4210018b5a9f1b7dc18"
             ]
         ],
-        "timestamp": "2026-12-15T15:34:50.425790615",
+        "timestamp": "2026-12-16T15:31:53.936351859",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.8"

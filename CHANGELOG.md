@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Document how to pass additional `kb count` options through `ext.args` in a custom configuration, with an example in the Kallisto/bustools usage section ([#167](https://github.com/nf-core/scrnaseq/issues/167)).
 - Document how to disable intron counting for Cell Ranger count and preserve the pipeline arguments ([#475](https://github.com/nf-core/scrnaseq/issues/475)).
 - Document usage with multiple `probe_barcode_id` ([#618](https://github.com/nf-core/scrnaseq/pull/618)).
+- Replace the local `PARSE_CELLRANGERMULTI_SAMPLESHEET` module and its `bin/check_cellrangermulti.py` script with channel operators in the `align_cellrangermulti` subworkflow ([#640](https://github.com/nf-core/scrnaseq/pull/640)).
 
 ### Fixes
 
@@ -43,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove the hardcoded `time = { 120.h * task.attempt }` override for `FASTQC` in `conf/modules.config`. FASTQC now falls back to the `process_low` default (`4.h * task.attempt`), which is ample for the process and avoids submission failures on clusters whose QOS/partition wall-time caps are shorter than 120h.
 - Increase runtime limits for cellbender and cellranger in `conf/modules.config` to avoid template updates resetting these limits ([#275](https://github.com/nf-core/scrnaseq/issues/275))
 - Fix pipeline attempts to access igenomes buckets even with `--igenomes_ignore=true` [#568](https://github.com/nf-core/scrnaseq/issues/568)
+- Fix `CELLRANGERARC_MKREF` failing with `Missing output file(s) ... expected` when building a reference from a user-supplied `--cellrangerarc_config`: the reference directory is now named after `--cellrangerarc_reference` (which must match the `genome` entry of the config) instead of expecting an extra `_reference` suffix. The default name for pipeline-generated configs (`cellrangerarc_reference`) is unchanged ([#574](https://github.com/nf-core/scrnaseq/issues/574))
+- Fix `cellrangermulti` sending the CMO, OCM or probe barcode file to the wrong sample (or to none) when a sample name contains `_cmo`, `_ocm` or `_frna` ([#640](https://github.com/nf-core/scrnaseq/pull/640)).
 
 ## v4.2.0 - 2026-07-03
 

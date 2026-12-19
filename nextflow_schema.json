@@ -160,7 +160,7 @@
                 },
                 "save_align_intermeds": {
                     "type": "boolean",
-                    "description": "Specify this parameter to save the intermediate alignment files (STAR, CellRanger) to the results.",
+                    "description": "Specify this parameter to save the intermediate alignment files (STAR, CellRanger, Simpleaf) to the results.",
                     "fa_icon": "fas fa-bookmark"
                 },
                 "igenomes_base": {

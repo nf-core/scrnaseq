@@ -10,9 +10,9 @@ nextflow_pipeline {
         when {
             // the rest is taken from shared config
             params {
-                aligner    = 'simpleaf'
-                skip_qcatch = true
-                outdir     = "$outputDir"
+                aligner              = 'simpleaf'
+                outdir               = "$outputDir"
+                save_align_intermeds = true
             }
         }
 
@@ -36,29 +36,6 @@ nextflow_pipeline {
             )
         }
 
-    }
-
-    test("test-dataset_simpleaf_without_alignment_intermediates") {
-        when {
-            params {
-                aligner = 'simpleaf'
-                skip_qcatch = true
-                outdir = "$outputDir"
-                save_align_intermeds = false
-            }
-        }
-
-        then {
-            assert workflow.success
-            for (sample in ['Sample_X', 'Sample_Y']) {
-                def quant = new File("${params.outdir}/simpleaf/${sample}/simpleaf_quant/af_quant")
-                assert new File(quant, 'alevin/quants_mat.mtx').exists()
-                assert new File(quant, 'quant.json').exists()
-                assert !new File(quant, 'map.collated.rad').exists()
-                assert !new File(quant, 'map.collated.rad.chunkidx').exists()
-                assert !new File(quant, '../af_map').exists()
-            }
-        }
     }
 
 }

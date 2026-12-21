@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
+- Extend `--save_align_intermeds false` to omit Simpleaf collated RAD files from published results ([#178](https://github.com/nf-core/scrnaseq/issues/178)).
+
 - Add the `--gff` parameter to allow the user to specify a GFF file as a reference (instead of a GTF file) ([#451](https://github.com/nf-core/scrnaseq/pull/451))
 - Allow multiple custom barcode whitelist files with `--barcode_whitelist`, supplied as a comma-separated list ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
 - Support STARsolo Smart-seq input through `--manifest`, a tab-separated file listing read 1, read 2, and cell ID for each cell ([#590](https://github.com/nf-core/scrnaseq/pull/590)).

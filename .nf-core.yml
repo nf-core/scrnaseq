@@ -1,6 +1,5 @@
 lint:
   files_exist:
-    - lib/Utils.groovy
     - tests/default.nf.test
     - .github/workflows/linting_comment.yml
   files_unchanged:

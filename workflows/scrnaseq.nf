@@ -12,6 +12,7 @@ include { softwareVersionsToYAML                            } from '../subworkfl
 include { methodsDescriptionText                            } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { gtfSourceFixNeeded                                } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { isStarIndexLegacy                                 } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
+include { getProtocol                                       } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { resolveBarcodeWhitelists                          } from '../subworkflows/local/utils_nfcore_scrnaseq_pipeline'
 include { PREPARE_GENOME                                    } from '../subworkflows/local/prepare_genome'
 include { FASTQC_CHECK                                      } from '../subworkflows/local/fastqc'
@@ -50,7 +51,7 @@ workflow SCRNASEQ {
     ch_versions      = channel.empty()
     ch_mtx_matrices  = channel.empty()
 
-    protocol_config = Utils.getProtocol(workflow, log, params.aligner, params.protocol)
+    protocol_config = getProtocol(params.aligner, params.protocol)
     if (protocol_config['protocol'] == 'auto' && params.aligner !in ["cellranger", "cellrangerarc", "cellrangermulti"]) {
         error "Only cellranger supports `protocol = 'auto'`. Please specify the protocol manually!"
     }

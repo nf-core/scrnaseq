@@ -1,0 +1,55 @@
+nextflow_function {
+
+    name "Test protocol lookup"
+    script "../main.nf"
+    function "getProtocol"
+    tag "getProtocol"
+
+    test("preserves protocol metadata") {
+        when {
+            function {
+                """
+                input[0] = 'simpleaf'
+                input[1] = '10XV2'
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == [protocol: '10xv2', whitelist: 'assets/whitelist/10x_V2_barcode_whitelist.txt.gz', qcatch_protocol: '10X_3p_v2']
+        }
+    }
+
+    test("uses Cell Ranger protocols for multi") {
+        when {
+            function {
+                """
+                input[0] = 'cellrangermulti'
+                input[1] = '10XV3'
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == [protocol: 'SC3Pv3']
+        }
+    }
+
+    test("passes through unknown protocols") {
+        when {
+            function {
+                """
+                input[0] = 'simpleaf'
+                input[1] = 'custom'
+                """
+            }
+        }
+
+        then {
+            assert function.success
+            assert function.result == [protocol: 'custom']
+        }
+    }
+}

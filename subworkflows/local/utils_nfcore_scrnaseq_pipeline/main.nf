@@ -411,6 +411,19 @@ def isStarIndexLegacy(genome, genomes, star_index) {
 }
 
 //
+// Resolve the aligner-specific protocol and any associated whitelist or extra arguments.
+//
+def getProtocol(aligner, protocol) {
+    def protocols = new groovy.json.JsonSlurper().parseText(file("${projectDir}/assets/protocols.json").text)
+    def aligner_map = protocols[aligner == 'cellrangermulti' ? 'cellranger' : aligner]
+    if (aligner_map.containsKey(protocol)) {
+        return aligner_map[protocol]
+    }
+    log.warn("Protocol '${protocol}' not recognized by the pipeline. Passing on the protocol to the aligner unmodified.")
+    return [protocol: protocol]
+}
+
+//
 // Barcode whitelist files in order: --barcode_whitelist (comma-separated) wins, else the protocol's whitelist(s).
 //
 def resolveBarcodeWhitelists(barcode_whitelist, protocol_config, project_dir) {

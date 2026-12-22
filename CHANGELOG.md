@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Chore
 
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
+- Move protocol lookup from `Utils.groovy` to a native Nextflow function.
 - Remove unused pipeline-level scripts `generate_lib_csv.py`, `postprocessing.r` and `t2g.py` ([#639](https://github.com/nf-core/scrnaseq/issues/639)).
 - Update the local `prepare_genome` subworkflow to nf-core conventions, document its interface in `meta.yml`, and add nf-tests for compressed references and optional inputs ([#641](https://github.com/nf-core/scrnaseq/pull/641)).
 - Replace local `concat_h5ad` module with `anndata/concat` module from nf-core ([#636](https://github.com/nf-core/scrnaseq/pull/636)).

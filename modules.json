@@ -147,8 +147,7 @@
                     "fastq_align_cellranger": {
                         "branch": "master",
                         "git_sha": "dcb14e2f0897c34cc6d8c619cc0c878dd69082fb",
-                        "installed_by": ["subworkflows"],
-                        "patch": "subworkflows/nf-core/fastq_align_cellranger/fastq_align_cellranger.diff"
+                        "installed_by": ["subworkflows"]
                     },
                     "fastq_quant_kallistobustools": {
                         "branch": "master",

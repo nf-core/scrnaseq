@@ -47,7 +47,7 @@
                     },
                     "cellranger/multi": {
                         "branch": "master",
-                        "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
+                        "git_sha": "a8033a1271f368f40baae8c8c963ece8e8facbe2",
                         "installed_by": ["modules"]
                     },
                     "cellrangerarc/count": {

@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
+- Update the local `prepare_genome` subworkflow to nf-core conventions, document its interface in `meta.yml`, and add nf-tests for compressed references and optional inputs ([#641](https://github.com/nf-core/scrnaseq/pull/641)).
 - Replace local `concat_h5ad` module with `anndata/concat` module from nf-core ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Replace local `mtx_to_h5ad` module with `custom/mtx2h5ad` module from nf-core ([#614](https://github.com/nf-core/scrnaseq/pull/614)).
 - Replace the local Kallisto subworkflow with `nf-core/fastq_quant_kallistobustools` and add a pipeline test for `--kb_workflow nac`. [#610](https://github.com/nf-core/scrnaseq/pull/610)

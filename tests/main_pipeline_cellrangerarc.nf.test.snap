@@ -601,10 +601,10 @@
                 "multiqc_general_stats.txt:md5,fd84f94100989affc666904a2f34c40c"
             ]
         ],
-        "timestamp": "2026-12-21T17:21:13.257621704",
+        "timestamp": "2026-12-18T14:52:37.103929247",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     }
 }

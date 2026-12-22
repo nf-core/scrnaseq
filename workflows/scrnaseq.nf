@@ -22,7 +22,7 @@ include { CELLRANGER_ALIGN                                  } from "../subworkfl
 include { CELLRANGER_MULTI_ALIGN                            } from "../subworkflows/local/align_cellrangermulti"
 include { CELLRANGERARC_ALIGN                               } from "../subworkflows/local/align_cellrangerarc"
 include { H5AD_REMOVEBACKGROUND_BARCODES_CELLBENDER_ANNDATA } from '../subworkflows/nf-core/h5ad_removebackground_barcodes_cellbender_anndata'
-include { H5AD_CONVERSION                                   } from '../subworkflows/local/h5ad_conversion'
+include { H5AD_CONCAT_CONVERT_ANNDATA                       } from '../subworkflows/nf-core/h5ad_concat_convert_anndata'
 
 
 workflow SCRNASEQ {
@@ -338,9 +338,10 @@ workflow SCRNASEQ {
     //
     // SUBWORKFLOW: Concat samples and convert h5ad to other formats
     //
-    H5AD_CONVERSION (
+    H5AD_CONCAT_CONVERT_ANNDATA (
         ch_h5ads,
-        params.aligner == "cellrangermulti" ? [] : ch_input
+        params.aligner == "cellrangermulti" ? [] : ch_input,
+        ['input_type']
     )
 
     //

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
+- Extend `--save_align_intermeds false` to omit Simpleaf collated RAD files from published results ([#178](https://github.com/nf-core/scrnaseq/issues/178)).
+
 - Add the `--gff` parameter to allow the user to specify a GFF file as a reference (instead of a GTF file) ([#451](https://github.com/nf-core/scrnaseq/pull/451))
 - Allow multiple custom barcode whitelist files with `--barcode_whitelist`, supplied as a comma-separated list ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
 - Support STARsolo Smart-seq input through `--manifest`, a tab-separated file listing read 1, read 2, and cell ID for each cell ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
@@ -17,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Chore
 
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
+- Update the local `prepare_genome` subworkflow to nf-core conventions, document its interface in `meta.yml`, and add nf-tests for compressed references and optional inputs ([#641](https://github.com/nf-core/scrnaseq/pull/641)).
 - Replace local `concat_h5ad` module with `anndata/concat` module from nf-core ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Replace local `mtx_to_h5ad` module with `custom/mtx2h5ad` module from nf-core ([#614](https://github.com/nf-core/scrnaseq/pull/614)).
 - Replace the local Kallisto subworkflow with `nf-core/fastq_quant_kallistobustools` and add a pipeline test for `--kb_workflow nac`. [#610](https://github.com/nf-core/scrnaseq/pull/610)

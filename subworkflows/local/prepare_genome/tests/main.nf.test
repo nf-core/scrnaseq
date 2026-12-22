@@ -1,8 +1,10 @@
 nextflow_workflow {
 
-    name "Test Workflow PREPARE_GENOME"
+    name "Test Subworkflow PREPARE_GENOME"
     script "../main.nf"
     workflow "PREPARE_GENOME"
+    config "./nextflow.config"
+
     tag "subworkflows"
     tag "subworkflows_local"
     tag "prepare_genome"
@@ -23,8 +25,6 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert workflow.out.fasta },
-                { assert workflow.out.gtf },
                 { assert snapshot(workflow.out).match() }
             )
         }
@@ -46,8 +46,6 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert workflow.out.fasta },
-                { assert workflow.out.gtf },
                 { assert snapshot(workflow.out).match() }
             )
         }
@@ -69,9 +67,80 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert workflow.out.gtf },
                 { assert snapshot(workflow.out).match() }
             )
+        }
+    }
+
+    test("Should prepare compressed FASTA and GFF") {
+        when {
+            workflow {
+                """
+                input[0] = file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.fasta.gz', checkIfExists: true)
+                input[1] = null
+                input[2] = file(params.modules_testdata_base_path + 'genomics/sarscov2/genome/genome.gff3.gz', checkIfExists: true)
+                input[3] = false
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert snapshot(workflow.out).match()
+        }
+    }
+
+    test("Should prefer compressed GTF over GFF without FASTA") {
+        when {
+            workflow {
+                """
+                input[0] = null
+                input[1] = params.modules_testdata_base_path + 'genomics/mus_musculus/genome/chr19.filtered.gtf.gz'
+                input[2] = 'unused.gff'
+                input[3] = false
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert snapshot(workflow.out).match()
+        }
+    }
+
+    test("Should pass through FASTA without annotation") {
+        when {
+            workflow {
+                """
+                input[0] = params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta'
+                input[1] = null
+                input[2] = null
+                input[3] = true
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert snapshot(workflow.out).match()
+        }
+    }
+
+    test("Should emit empty lists without references") {
+        when {
+            workflow {
+                """
+                input[0] = null
+                input[1] = null
+                input[2] = null
+                input[3] = true
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert snapshot(workflow.out).match()
         }
     }
 }

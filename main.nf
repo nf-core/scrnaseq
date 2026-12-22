@@ -96,6 +96,7 @@ workflow NFCORE_SCRNASEQ {
         outdir,
     )
     emit:
+    simpleaf_quant = SCRNASEQ.out.simpleaf_quant
     multiqc_report = SCRNASEQ.out.multiqc_report // channel: /path/to/multiqc_report.html
 }
 /*
@@ -154,6 +155,15 @@ workflow {
         params.monochrome_logs,
         NFCORE_SCRNASEQ.out.multiqc_report
     )
+
+    publish:
+    simpleaf_quant = NFCORE_SCRNASEQ.out.simpleaf_quant
+}
+
+output {
+    simpleaf_quant {
+        path { meta, _quant_files -> "simpleaf/${meta.id}" }
+    }
 }
 
 /*

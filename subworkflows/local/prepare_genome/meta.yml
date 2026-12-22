@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
+name: prepare_genome
+description: Prepare a reference FASTA and gene annotation for single-cell RNA alignment.
+keywords:
+  - reference
+  - fasta
+  - annotation
+components:
+  - gunzip
+  - gffread
+  - custom/gtffilter
+  - gawk
+input:
+  - val_fasta:
+      type: file
+      description: Optional genome FASTA, plain or gzip-compressed.
+  - val_gtf:
+      type: file
+      description: Optional GTF annotation, plain or gzip-compressed. Takes precedence over val_gff.
+  - val_gff:
+      type: file
+      description: Optional GFF annotation to convert to GTF, plain or gzip-compressed.
+  - val_gtf_source_fix:
+      type: boolean
+      description: Replace spaces with underscores in the GTF source column for Cell Ranger compatibility.
+output:
+  - fasta:
+      type: file
+      description: |
+        Uncompressed genome FASTA. Emits an empty list when no FASTA is supplied.
+        Structure: [ val(meta), path(fasta) ]
+  - gtf:
+      type: file
+      description: |
+        Uncompressed GTF, filtered to sequences present in the FASTA when supplied.
+        Emits an empty list when neither annotation is supplied.
+        Structure: [ val(meta), path(gtf) ]
+      pattern: "*.gtf"
+authors:
+  - "@nictru"

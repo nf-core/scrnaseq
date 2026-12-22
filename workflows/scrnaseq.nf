@@ -153,6 +153,8 @@ workflow SCRNASEQ {
         ch_txp2gene = FASTQ_QUANT_KALLISTOBUSTOOLS.out.txp2gene
     }
 
+    ch_simpleaf_publish = channel.empty()
+
     // Run simpleaf pipeline
     if ( params.aligner == "simpleaf" ) {
 
@@ -170,6 +172,11 @@ workflow SCRNASEQ {
             ch_fastq,
             [] // for existing map dir; not applicable
         )
+        if (!params.save_align_intermeds) {
+            ch_simpleaf_publish = SIMPLEAF.out.quant.map { meta, quant_dir ->
+                [meta, files("${quant_dir}/*", type: 'any').findAll { quant_file -> !quant_file.name.startsWith('map.collated.rad') }]
+            }
+        }
         ch_multiqc_files = ch_multiqc_files.mix(SIMPLEAF.out.quant.map{ _meta, it -> it })
         ch_mtx_matrices = ch_mtx_matrices.mix(
             SIMPLEAF.out.quant.map{
@@ -410,6 +417,7 @@ workflow SCRNASEQ {
     }
 
     emit:
+    simpleaf_quant = ch_simpleaf_publish
     multiqc_report = ch_multiqc_report           // channel: [ path(multiqc_report.html) ]
     versions       = ch_versions                 // channel: [ path(versions.yml) ]
 }

@@ -10,8 +10,9 @@ nextflow_pipeline {
         when {
             // the rest is taken from shared config
             params {
-                aligner    = 'simpleaf'
-                outdir     = "$outputDir"
+                aligner              = 'simpleaf'
+                outdir               = "$outputDir"
+                save_align_intermeds = true
             }
         }
 

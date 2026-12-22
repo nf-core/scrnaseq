@@ -85,13 +85,67 @@
             "nextflow": "26.04.4"
         }
     },
+    "Should prefer compressed GTF over GFF without FASTA": {
+        "content": [
+            {
+                "0": [
+                    []
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "chr19.filtered.gtf"
+                        },
+                        "chr19.filtered.gtf:md5,29ea9f8629c84868b4b0ce5cd4f57632"
+                    ]
+                ],
+                "fasta": [
+                    []
+                ],
+                "gtf": [
+                    [
+                        {
+                            "id": "chr19.filtered.gtf"
+                        },
+                        "chr19.filtered.gtf:md5,29ea9f8629c84868b4b0ce5cd4f57632"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-18T14:03:44.639456911",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "Should emit empty lists without references": {
+        "content": [
+            {
+                "0": [
+                    []
+                ],
+                "1": [
+                    []
+                ],
+                "fasta": [
+                    []
+                ],
+                "gtf": [
+                    []
+                ]
+            }
+        ],
+        "timestamp": "2026-12-18T14:04:45.717568046",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
     "Should prepare GFF annotation without FASTA": {
         "content": [
             {
                 "0": [
-                    [
-                        
-                    ]
+                    []
                 ],
                 "1": [
                     [
@@ -102,9 +156,7 @@
                     ]
                 ],
                 "fasta": [
-                    [
-                        
-                    ]
+                    []
                 ],
                 "gtf": [
                     [
@@ -120,6 +172,82 @@
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.4"
+        }
+    },
+    "Should prepare compressed FASTA and GFF": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "genome.fasta"
+                        },
+                        "genome.fasta:md5,6e9fe4042a72f2345f644f239272b7e6"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "genome.gff3"
+                        },
+                        "genome.gff3_genes.gtf:md5,37d65092afcd8f97aeea359bbfef407e"
+                    ]
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "genome.fasta"
+                        },
+                        "genome.fasta:md5,6e9fe4042a72f2345f644f239272b7e6"
+                    ]
+                ],
+                "gtf": [
+                    [
+                        {
+                            "id": "genome.gff3"
+                        },
+                        "genome.gff3_genes.gtf:md5,37d65092afcd8f97aeea359bbfef407e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-18T14:03:28.59256215",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
+        }
+    },
+    "Should pass through FASTA without annotation": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "genome"
+                        },
+                        "/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
+                    ]
+                ],
+                "1": [
+                    []
+                ],
+                "fasta": [
+                    [
+                        {
+                            "id": "genome"
+                        },
+                        "/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
+                    ]
+                ],
+                "gtf": [
+                    []
+                ]
+            }
+        ],
+        "timestamp": "2026-12-18T14:04:24.411906326",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.5"
         }
     }
 }

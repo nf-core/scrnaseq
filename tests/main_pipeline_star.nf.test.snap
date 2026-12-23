@@ -246,24 +246,24 @@
                 "barcodes.tsv.gz:md5,f62a276e262fdd85262a889d0f48556b",
                 "features.tsv.gz:md5,99e453cb1443a3e43e99405184e51a5e",
                 "matrix.mtx.gz:md5,901ccd41c658cc6485863afff775ea98",
-                "Sample_X_filtered_matrix.h5ad:md5,bba8c853168895aabadd0d25ff8abce1",
-                "Sample_X_filtered_matrix.sce.rds:md5,5327486116b6213edad975d7f820c81b",
-                "Sample_X_filtered_matrix.seurat.rds:md5,6d90ae68ae69a527a481836c85d664ea",
-                "Sample_X_raw_matrix.h5ad:md5,22c2d2224dedf17c55e23861738288fa",
-                "Sample_X_raw_matrix.sce.rds:md5,fc03271f5740d4a82a33b63774c314f5",
-                "Sample_X_raw_matrix.seurat.rds:md5,d30383178543c425fac6757e60f5b4c5",
-                "Sample_Y_filtered_matrix.h5ad:md5,14715a799f22b6060469a4134816f91c",
-                "Sample_Y_filtered_matrix.sce.rds:md5,d1b4490ed51ba4bfbe5d925e97f3ecb2",
-                "Sample_Y_filtered_matrix.seurat.rds:md5,48d2ae65b0021b834ab1f8bd2bd68399",
-                "Sample_Y_raw_matrix.h5ad:md5,c48771c75efa814e1ebcdf32e71cbbe4",
-                "Sample_Y_raw_matrix.sce.rds:md5,d979788ee6ff315c743d2cb44f6b82ca",
-                "Sample_Y_raw_matrix.seurat.rds:md5,1e366fa8c2ae00e91dc5b1f5101414ce"
+                "Sample_X_filtered_matrix.h5ad:md5,3da4443481d5719cb764b6e95facc814",
+                "Sample_X_filtered_matrix.sce.rds:md5,608ee325ed6633d5435348ddb5158596",
+                "Sample_X_filtered_matrix.seurat.rds:md5,497c9cf1cebed83c29edb1fba3431505",
+                "Sample_X_raw_matrix.h5ad:md5,1c215d7b026146c25d9b3036e3408c2b",
+                "Sample_X_raw_matrix.sce.rds:md5,6ea7966fdbd20d2be8ab1f1d5a6d951e",
+                "Sample_X_raw_matrix.seurat.rds:md5,f5c243cb738238be34c6a37c6ee4116e",
+                "Sample_Y_filtered_matrix.h5ad:md5,e271ee42d7d01487f2f48247fd264f6a",
+                "Sample_Y_filtered_matrix.sce.rds:md5,884fc5f310ccc832a54e6c5db27fa114",
+                "Sample_Y_filtered_matrix.seurat.rds:md5,e477645ae887fe8aa5f4b3d1ee03a181",
+                "Sample_Y_raw_matrix.h5ad:md5,1ecb1a9f832e41a7626b6779b479b79c",
+                "Sample_Y_raw_matrix.sce.rds:md5,daddff17b19983600118951bad3e988b",
+                "Sample_Y_raw_matrix.seurat.rds:md5,01b161f255d31498048a516f7f6324fd"
             ]
         ],
-        "timestamp": "2026-12-15T00:50:40.172671019",
+        "timestamp": "2026-12-23T19:00:40.958976815",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     },
     "test-dataset_star_aligner": {
@@ -513,24 +513,24 @@
                 "barcodes.tsv.gz:md5,f62a276e262fdd85262a889d0f48556b",
                 "features.tsv.gz:md5,99e453cb1443a3e43e99405184e51a5e",
                 "matrix.mtx.gz:md5,901ccd41c658cc6485863afff775ea98",
-                "Sample_X_filtered_matrix.h5ad:md5,bba8c853168895aabadd0d25ff8abce1",
-                "Sample_X_filtered_matrix.sce.rds:md5,5327486116b6213edad975d7f820c81b",
-                "Sample_X_filtered_matrix.seurat.rds:md5,6d90ae68ae69a527a481836c85d664ea",
-                "Sample_X_raw_matrix.h5ad:md5,22c2d2224dedf17c55e23861738288fa",
-                "Sample_X_raw_matrix.sce.rds:md5,fc03271f5740d4a82a33b63774c314f5",
-                "Sample_X_raw_matrix.seurat.rds:md5,d30383178543c425fac6757e60f5b4c5",
-                "Sample_Y_filtered_matrix.h5ad:md5,14715a799f22b6060469a4134816f91c",
-                "Sample_Y_filtered_matrix.sce.rds:md5,d1b4490ed51ba4bfbe5d925e97f3ecb2",
-                "Sample_Y_filtered_matrix.seurat.rds:md5,48d2ae65b0021b834ab1f8bd2bd68399",
-                "Sample_Y_raw_matrix.h5ad:md5,c48771c75efa814e1ebcdf32e71cbbe4",
-                "Sample_Y_raw_matrix.sce.rds:md5,d979788ee6ff315c743d2cb44f6b82ca",
-                "Sample_Y_raw_matrix.seurat.rds:md5,1e366fa8c2ae00e91dc5b1f5101414ce"
+                "Sample_X_filtered_matrix.h5ad:md5,3da4443481d5719cb764b6e95facc814",
+                "Sample_X_filtered_matrix.sce.rds:md5,608ee325ed6633d5435348ddb5158596",
+                "Sample_X_filtered_matrix.seurat.rds:md5,497c9cf1cebed83c29edb1fba3431505",
+                "Sample_X_raw_matrix.h5ad:md5,1c215d7b026146c25d9b3036e3408c2b",
+                "Sample_X_raw_matrix.sce.rds:md5,6ea7966fdbd20d2be8ab1f1d5a6d951e",
+                "Sample_X_raw_matrix.seurat.rds:md5,f5c243cb738238be34c6a37c6ee4116e",
+                "Sample_Y_filtered_matrix.h5ad:md5,e271ee42d7d01487f2f48247fd264f6a",
+                "Sample_Y_filtered_matrix.sce.rds:md5,884fc5f310ccc832a54e6c5db27fa114",
+                "Sample_Y_filtered_matrix.seurat.rds:md5,e477645ae887fe8aa5f4b3d1ee03a181",
+                "Sample_Y_raw_matrix.h5ad:md5,1ecb1a9f832e41a7626b6779b479b79c",
+                "Sample_Y_raw_matrix.sce.rds:md5,daddff17b19983600118951bad3e988b",
+                "Sample_Y_raw_matrix.seurat.rds:md5,01b161f255d31498048a516f7f6324fd"
             ]
         ],
-        "timestamp": "2026-12-15T00:33:33.700572429",
+        "timestamp": "2026-12-23T18:47:36.857294044",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     },
     "test-dataset_star_aligner_genefull": {
@@ -780,24 +780,24 @@
                 "barcodes.tsv.gz:md5,f62a276e262fdd85262a889d0f48556b",
                 "features.tsv.gz:md5,99e453cb1443a3e43e99405184e51a5e",
                 "matrix.mtx.gz:md5,aa2ada700607cdac180b1b2537e5ee9c",
-                "Sample_X_filtered_matrix.h5ad:md5,64bbad28f77c2cef3b846b365ccf3a27",
-                "Sample_X_filtered_matrix.sce.rds:md5,31733aa1a2355dde1c220e7ec11dc3a8",
-                "Sample_X_filtered_matrix.seurat.rds:md5,9d49a15b4b7be25d3a1999e274fdbdcc",
-                "Sample_X_raw_matrix.h5ad:md5,23d334d74fba67c1e86a5049986907de",
-                "Sample_X_raw_matrix.sce.rds:md5,30ff8bf532c45b128f110317fc3e1706",
-                "Sample_X_raw_matrix.seurat.rds:md5,25d648bb471096acaa224782c807a5e3",
-                "Sample_Y_filtered_matrix.h5ad:md5,d19e089249000ef328dce01126f09d7f",
-                "Sample_Y_filtered_matrix.sce.rds:md5,65add84a23a6fcace1e0643cf7c7a8c3",
-                "Sample_Y_filtered_matrix.seurat.rds:md5,02ddf9b32700b77a9cd3aef6c6cbc940",
-                "Sample_Y_raw_matrix.h5ad:md5,d7c0e9f85b38c612568a2ba26e095037",
-                "Sample_Y_raw_matrix.sce.rds:md5,1d5bf36fbff85687fbde780d1ada9663",
-                "Sample_Y_raw_matrix.seurat.rds:md5,4ae3423368855fbe0719b1c1022aaf2c"
+                "Sample_X_filtered_matrix.h5ad:md5,8b5ce4202da7497be7a83f02d6f766bd",
+                "Sample_X_filtered_matrix.sce.rds:md5,69dc2fbd9f7b5781c18da2a820906472",
+                "Sample_X_filtered_matrix.seurat.rds:md5,0000f0f9187ab23bd72156c5e7709315",
+                "Sample_X_raw_matrix.h5ad:md5,9402f3b0d57b2fe23abbf9a1ece63779",
+                "Sample_X_raw_matrix.sce.rds:md5,831560357213937f116f56b85a9eea2a",
+                "Sample_X_raw_matrix.seurat.rds:md5,181420861b55f4abcccce08a91d61128",
+                "Sample_Y_filtered_matrix.h5ad:md5,75f95d9c4c715d8ffcf8976d2e71899b",
+                "Sample_Y_filtered_matrix.sce.rds:md5,597e9e943e4e9d16de9ee27e2bc05817",
+                "Sample_Y_filtered_matrix.seurat.rds:md5,74852d12d9797d5c3f56006e2c702e08",
+                "Sample_Y_raw_matrix.h5ad:md5,774e19571e6cdf2e3f49896343af97c7",
+                "Sample_Y_raw_matrix.sce.rds:md5,012926b2a84bd6f4c358d4a7dcb61eb3",
+                "Sample_Y_raw_matrix.seurat.rds:md5,e3bf286841a90359160f0a6943ab633f"
             ]
         ],
-        "timestamp": "2026-12-15T00:42:07.18593228",
+        "timestamp": "2026-12-23T18:54:05.996714121",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     }
 }

@@ -96,6 +96,7 @@
                     "description": "Skip qcatch QC for simpleaf aligner"
                 },
                 "skip_emptydrops": {
+                    "description": "Deprecated. Use --skip_cellbender to skip CellBender.",
                     "type": "boolean",
                     "deprecated": true,
                     "errorMessage": "Parameter has been deprecated in favour of --skip_cellbender to properly match name of workflow."

@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
+- Remove obsolete resource and validation parameters from test profiles and use the existing `process.resourceLimits` settings. Upgrade `nf-schema` to `3.1.0`, `nft-utils` to `2.0.1`, and `nf-slack` to `0.5.1` ([#654](https://github.com/nf-core/scrnaseq/issues/654)).
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
 - Move protocol lookup from `Utils.groovy` to a native Nextflow function ([#652](https://github.com/nf-core/scrnaseq/pull/652)).
 - Remove unused pipeline-level scripts `generate_lib_csv.py`, `postprocessing.r` and `t2g.py` ([#639](https://github.com/nf-core/scrnaseq/issues/639)).

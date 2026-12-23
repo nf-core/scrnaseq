@@ -276,12 +276,12 @@
                 "sjdbList.out.tab:md5,be8b2978e8ac3a2c8266c798c7c34b90",
                 "transcriptInfo.tab:md5,5a6ee447f3efac16042d8c99f653747b",
                 "config:md5,c05a6c4276e54a19a7149b700cf6fbd9",
-                "10k_PBMC_filtered_matrix.h5ad:md5,a88bf73fd971d9bb80629526657a73fe",
-                "10k_PBMC_filtered_matrix.sce.rds:md5,8409899c40573213cc0cb3da48dfd99c",
-                "10k_PBMC_filtered_matrix.seurat.rds:md5,a2f61027f631ca0fe62167ad37cf0bfe",
-                "10k_PBMC_raw_matrix.h5ad:md5,eff32fb981ee8ad352fc6a3c1f8e7e66",
-                "10k_PBMC_raw_matrix.sce.rds:md5,862283b4babd1aa9b1ab9c364528639e",
-                "10k_PBMC_raw_matrix.seurat.rds:md5,8aff06e0add005677e484864db5774b9",
+                "10k_PBMC_filtered_matrix.h5ad:md5,5a2bc380d033433f075e76cf357c5dea",
+                "10k_PBMC_filtered_matrix.sce.rds:md5,d288a248db813998f6cb3dec8298dd8d",
+                "10k_PBMC_filtered_matrix.seurat.rds:md5,dce478b29a33aec45559aeabec8fea7f",
+                "10k_PBMC_raw_matrix.h5ad:md5,b4dbde43ac53069b83023f57b50d7684",
+                "10k_PBMC_raw_matrix.sce.rds:md5,57ff44a60cd25cd61a9f13cddf9bcdff",
+                "10k_PBMC_raw_matrix.seurat.rds:md5,9329f73daad35373d8ab9eb8e59dacd6",
                 "fastqc-status-check-heatmap.txt:md5,55b658eef7b63c6f8e3d559be41f5df8",
                 "fastqc_adapter_content_plot.txt:md5,31ca16758049ac46cc84875ddc4ff6d3",
                 "fastqc_overrepresented_sequences_plot.txt:md5,314754adfcfa2977ee4f61c2ec5444f2",
@@ -297,10 +297,10 @@
                 "multiqc_general_stats.txt:md5,fd84f94100989affc666904a2f34c40c"
             ]
         ],
-        "timestamp": "2026-11-21T11:27:06.543378176",
+        "timestamp": "2026-12-23T17:34:51.612791711",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.6"
+            "nextflow": "26.10.5"
         }
     },
     "test-dataset_cellrangerarc_aligner_user_supplied_config": {
@@ -580,12 +580,12 @@
                 "sjdbList.out.tab:md5,be8b2978e8ac3a2c8266c798c7c34b90",
                 "transcriptInfo.tab:md5,5a6ee447f3efac16042d8c99f653747b",
                 "config:md5,1de5795df0e3a541d556965957961895",
-                "10k_PBMC_filtered_matrix.h5ad:md5,4eebdab91435ee35a77665664c90dd54",
-                "10k_PBMC_filtered_matrix.sce.rds:md5,a63c6a2847e57abd3738a0a97db81340",
-                "10k_PBMC_filtered_matrix.seurat.rds:md5,ed4fc0f9f0299b045b60b260d805e8ff",
-                "10k_PBMC_raw_matrix.h5ad:md5,a123246176f6f78dabed289fc12eae3b",
-                "10k_PBMC_raw_matrix.sce.rds:md5,b3006adfb19053dc9805002a8c13ac4e",
-                "10k_PBMC_raw_matrix.seurat.rds:md5,b28a69787c73b4492e5dd1c990d4a5a1",
+                "10k_PBMC_filtered_matrix.h5ad:md5,ca865434531800c6996d17faeffe4640",
+                "10k_PBMC_filtered_matrix.sce.rds:md5,b5d00fe980a073fb9602f5e586e94588",
+                "10k_PBMC_filtered_matrix.seurat.rds:md5,35617d45b72e13d579bb7a5a2aed8529",
+                "10k_PBMC_raw_matrix.h5ad:md5,db340e1b04083d6abce6a26e129d12d3",
+                "10k_PBMC_raw_matrix.sce.rds:md5,4ae6b2b3bdfd4474d218ca6145f213fe",
+                "10k_PBMC_raw_matrix.seurat.rds:md5,fbe4f7336ffc46c57247ca7a46546b2b",
                 "fastqc-status-check-heatmap.txt:md5,55b658eef7b63c6f8e3d559be41f5df8",
                 "fastqc_adapter_content_plot.txt:md5,31ca16758049ac46cc84875ddc4ff6d3",
                 "fastqc_overrepresented_sequences_plot.txt:md5,314754adfcfa2977ee4f61c2ec5444f2",
@@ -601,7 +601,7 @@
                 "multiqc_general_stats.txt:md5,fd84f94100989affc666904a2f34c40c"
             ]
         ],
-        "timestamp": "2026-12-18T14:05:57.171355061",
+        "timestamp": "2026-12-23T17:43:14.05868216",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.5"

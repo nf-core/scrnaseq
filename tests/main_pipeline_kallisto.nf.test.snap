@@ -201,18 +201,18 @@
                 "cells_x_genes.mtx:md5,abd83de117204d0a77df3c92d00cc025",
                 "filter_barcodes.txt:md5,080dd405987d2e1bd238ba94b821d487",
                 "transcripts.txt:md5,da62746af800837deb91b829ea67c05d",
-                "Sample_X_filtered_matrix.h5ad:md5,08d4a12c22922e02a4b6a50242eb518a",
-                "Sample_X_filtered_matrix.sce.rds:md5,bc5249728bded19718e39a3275e2af65",
-                "Sample_X_filtered_matrix.seurat.rds:md5,c6733349c36664c30912714458d27ae6",
-                "Sample_X_raw_matrix.h5ad:md5,eaf8a2a774cd6031cd00d973fae022e8",
-                "Sample_X_raw_matrix.sce.rds:md5,1583040f51aab5bcf312f8010e2208a8",
-                "Sample_X_raw_matrix.seurat.rds:md5,1cac465d8e6855ddf90145c1bcb6f6b4",
-                "Sample_Y_filtered_matrix.h5ad:md5,fda3d2cbfaa1201949906e9fa68ae8d3",
-                "Sample_Y_filtered_matrix.sce.rds:md5,6fef4f6d33c5168e8bcbc678b2e1df93",
-                "Sample_Y_filtered_matrix.seurat.rds:md5,89675084e905417ffbaa798a8f236f48",
-                "Sample_Y_raw_matrix.h5ad:md5,8b710f02cb3ceec62dca1ea5d19e8658",
-                "Sample_Y_raw_matrix.sce.rds:md5,fa4a9dd10a388f5ee9f298b79810cc99",
-                "Sample_Y_raw_matrix.seurat.rds:md5,ee2b13d7835bc3a78db7f1c09a105ad3",
+                "Sample_X_filtered_matrix.h5ad:md5,867db024324e39bf3ac5bd7901d09189",
+                "Sample_X_filtered_matrix.sce.rds:md5,192fa515915795992159d8d4635cc497",
+                "Sample_X_filtered_matrix.seurat.rds:md5,0ddd62d1b7823ccda7ac88ba9cc0ff2b",
+                "Sample_X_raw_matrix.h5ad:md5,77e67da2850538fa92b9d69d86ce7840",
+                "Sample_X_raw_matrix.sce.rds:md5,7a49a52af17ebdb582bef1ec5c237b68",
+                "Sample_X_raw_matrix.seurat.rds:md5,e7618c1e0ab3bf6235a23496e52652d0",
+                "Sample_Y_filtered_matrix.h5ad:md5,3cc0be140c94cb48ad2eece6ad2075d2",
+                "Sample_Y_filtered_matrix.sce.rds:md5,3504bdd8eb982959088d5512be55e450",
+                "Sample_Y_filtered_matrix.seurat.rds:md5,5b8c10b2f9d36558948cc5dd6aa664f4",
+                "Sample_Y_raw_matrix.h5ad:md5,83cee3de65bc8b3f2bd71dbb45c6e376",
+                "Sample_Y_raw_matrix.sce.rds:md5,72734fe82c172a583f2748233948df90",
+                "Sample_Y_raw_matrix.seurat.rds:md5,4284ef1d4379d07c4592f31809d78fe9",
                 "fastqc-status-check-heatmap.txt:md5,d122badcaa647409c35a809e8a127f99",
                 "fastqc_adapter_content_plot.txt:md5,25f2bf3896afee60c3af1c2d406adb2a",
                 "fastqc_per_base_n_content_plot.txt:md5,87fa27ea81dfddbd03d17e9d62073464",
@@ -227,10 +227,10 @@
                 "multiqc_general_stats.txt:md5,dac8af62b04fd0880801f5d5c503c472"
             ]
         ],
-        "timestamp": "2026-12-15T03:20:43.15091829",
+        "timestamp": "2026-12-23T18:37:18.164145907",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     },
     "test-dataset_kallisto_nac": {
@@ -447,18 +447,18 @@
                 "cells_x_genes.nascent.mtx:md5,c2e5d7e8abef3247b24e01038f4d0354",
                 "filter_barcodes.txt:md5,2c116dd9a507a24bb585f7a19907660e",
                 "transcripts.txt:md5,7dd13d38d68e9a766b73147bb458326e",
-                "Sample_X_filtered_matrix.h5ad:md5,1548bb8603bbd81eb55d89e43838953d",
-                "Sample_X_filtered_matrix.sce.rds:md5,d86eec12b9d4aa83d1851f6892b42652",
-                "Sample_X_filtered_matrix.seurat.rds:md5,e83d177ed299139e48f756fde5eecbbc",
-                "Sample_X_raw_matrix.h5ad:md5,22e88d59dc3359c72a95a7550cfc922f",
-                "Sample_X_raw_matrix.sce.rds:md5,32d82136fe92243a35ab2f4eead276eb",
-                "Sample_X_raw_matrix.seurat.rds:md5,52ea23a76ee7fdcf4fa6b92bfc17eb0a",
-                "Sample_Y_filtered_matrix.h5ad:md5,0dd0579cc59f39c3c4fb0488deb72466",
-                "Sample_Y_filtered_matrix.sce.rds:md5,1f310567b1671ea881d6a119596af86f",
-                "Sample_Y_filtered_matrix.seurat.rds:md5,ed98235234eadd54ded54bd4068ab631",
-                "Sample_Y_raw_matrix.h5ad:md5,295bf2f7e2f2d88799cf26cd48ffb46a",
-                "Sample_Y_raw_matrix.sce.rds:md5,585e0254004868bbbbdbf4d8e137a50b",
-                "Sample_Y_raw_matrix.seurat.rds:md5,d1d71b489dc0e65ebf26b634e17cc8a4",
+                "Sample_X_filtered_matrix.h5ad:md5,3f333a5c02cdd973de83e7d68fb05a4f",
+                "Sample_X_filtered_matrix.sce.rds:md5,829f18e5a293a214e7543e5d843ba326",
+                "Sample_X_filtered_matrix.seurat.rds:md5,6668a9031d92af60afe0981f3eb6b0a6",
+                "Sample_X_raw_matrix.h5ad:md5,82a5263d1b0d1062ef0233bd528441cd",
+                "Sample_X_raw_matrix.sce.rds:md5,4648b9b17304b254b0c089b9d441f36a",
+                "Sample_X_raw_matrix.seurat.rds:md5,5df05887895c75dd35234e75d9f5fe89",
+                "Sample_Y_filtered_matrix.h5ad:md5,869b5fa126c3299c1cdd6d67dbf76d32",
+                "Sample_Y_filtered_matrix.sce.rds:md5,bf41449b277c673b709de33913d6afce",
+                "Sample_Y_filtered_matrix.seurat.rds:md5,b3768b1634105bd30650ced765a0ba53",
+                "Sample_Y_raw_matrix.h5ad:md5,bbde2f9aca1371e4aa2d1a85bfab8726",
+                "Sample_Y_raw_matrix.sce.rds:md5,0d9a631539e9713eed6bbae89b6c5600",
+                "Sample_Y_raw_matrix.seurat.rds:md5,d24818050823449c7348cc259fcb84b8",
                 "fastqc-status-check-heatmap.txt:md5,d122badcaa647409c35a809e8a127f99",
                 "fastqc_adapter_content_plot.txt:md5,25f2bf3896afee60c3af1c2d406adb2a",
                 "fastqc_per_base_n_content_plot.txt:md5,87fa27ea81dfddbd03d17e9d62073464",
@@ -473,10 +473,10 @@
                 "multiqc_general_stats.txt:md5,dac8af62b04fd0880801f5d5c503c472"
             ]
         ],
-        "timestamp": "2026-12-15T03:23:12.157951287",
+        "timestamp": "2026-12-23T18:39:47.388125626",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     }
 }

@@ -234,10 +234,60 @@ workflow PIPELINE_COMPLETION {
 //
 def validateInputParameters() {
     genomeExistsError()
+    validateAlignerParameters()
 
     // Validate cellranger_multi_barcodes if provided and aligner is cellrangermulti
     if (params.aligner == 'cellrangermulti' && params.cellranger_multi_barcodes) {
         validateCellrangerMultiBarcodes()
+    }
+}
+
+def validateAlignerParameters() {
+    def exclusiveParameters = [
+        simpleaf: ['simpleaf_index', 'transcript_fasta', 'simpleaf_umi_resolution', 'remove_doublets', 'qcatch_n_partitions'],
+        star: ['star_index', 'star_feature', 'star_ignore_sjdbgtf', 'manifest'],
+        kallisto: ['kallisto_index', 'kb_workflow', 'kb_t1c', 'kb_t2c'],
+        cellrangerarc: ['motifs', 'cellrangerarc_config', 'cellrangerarc_reference'],
+        cellrangermulti: ['gex_frna_probe_set', 'gex_reference_version', 'gex_target_panel', 'gex_cmo_set',
+            'gex_barcode_sample_assignment', 'fb_reference', 'vdj_inner_enrichment_primers', 'cellranger_multi_barcodes',
+            'cellranger_vdj_index'],
+    ]
+    def genomeAttributes = [
+        star_index: 'star', simpleaf_index: 'simpleaf', kallisto_index: 'kallisto',
+        cellranger_index: 'cellranger', cellranger_vdj_index: 'cellranger_vdj',
+        txp2gene: 'txp2gene', transcript_fasta: 'transcript_fasta', motifs: 'motifs',
+    ]
+    // Keep these defaults synchronized with nextflow.config and nextflow_schema.json.
+    def defaults = [star_feature: 'Gene', kb_workflow: 'standard', simpleaf_umi_resolution: 'cr-like']
+    def aligner = params.aligner
+    def errors = []
+
+    def checkParameter = { parameter, supportedAligners, warning ->
+        if (aligner in supportedAligners || !params.containsKey(parameter)) {
+            return
+        }
+        def value = params[parameter]
+        if (value == null || value == false || value == '' || value == defaults[parameter] ||
+            (params.genome && genomeAttributes.containsKey(parameter) && value == getGenomeAttribute(genomeAttributes[parameter]))) {
+            return
+        }
+        def message = "--${parameter} has no effect with --aligner ${aligner}. Remove --${parameter} or select a supported aligner: ${supportedAligners.join(', ')}."
+        if (warning) {
+            log.warn(message)
+        } else {
+            errors.add(message)
+        }
+    }
+
+    exclusiveParameters.each { supportedAligner, parameters ->
+        parameters.each { parameter -> checkParameter.call(parameter, [supportedAligner], false) }
+    }
+    checkParameter.call('cellranger_index', ['cellranger', 'cellrangerarc', 'cellrangermulti'], false)
+    checkParameter.call('barcode_whitelist', ['simpleaf', 'star'], false)
+    checkParameter.call('txp2gene', ['simpleaf', 'kallisto'], true)
+
+    if (errors) {
+        error("Invalid parameters for --aligner ${aligner}:\n- ${errors.join('\n- ')}")
     }
 }
 

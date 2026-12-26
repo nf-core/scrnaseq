@@ -1,0 +1,87 @@
+nextflow_function {
+
+    name "Test aligner parameter validation"
+    script "../main.nf"
+    function "validateAlignerParameters"
+    tag "validation"
+    tag "aligner_parameters"
+
+    def rules = [
+        [id: 'A1', supported: 'simpleaf', unsupported: 'star', values: [simpleaf_index: 'index', transcript_fasta: 'transcripts.fa', simpleaf_umi_resolution: 'parsimony', remove_doublets: true, qcatch_n_partitions: 100]],
+        [id: 'A2', supported: 'star', unsupported: 'simpleaf', values: [star_index: 'index', star_feature: 'GeneFull', star_ignore_sjdbgtf: true, manifest: 'manifest.tsv']],
+        [id: 'A3', supported: 'kallisto', unsupported: 'star', values: [kallisto_index: 'index', kb_workflow: 'lamanno', kb_t1c: 't1c.txt', kb_t2c: 't2c.txt']],
+        [id: 'A4', supported: 'cellrangerarc', unsupported: 'cellranger', values: [motifs: 'motifs.txt', cellrangerarc_config: 'arc.config', cellrangerarc_reference: 'ref']],
+        [id: 'A5', supported: 'cellrangermulti', unsupported: 'cellrangerarc', values: [gex_frna_probe_set: 'probes.csv', gex_reference_version: 'ref', gex_target_panel: 'panel.csv', gex_cmo_set: 'cmo.csv', gex_barcode_sample_assignment: 'assignments.csv', fb_reference: 'features.csv', vdj_inner_enrichment_primers: 'primers.txt', cellranger_multi_barcodes: 'barcodes.csv', cellranger_vdj_index: 'vdj']],
+        [id: 'A6', supported: 'cellranger', unsupported: 'kallisto', values: [cellranger_index: 'index']],
+        [id: 'A7', supported: 'star', unsupported: 'kallisto', values: [barcode_whitelist: 'barcodes.txt']],
+        [id: 'A8', supported: 'kallisto', unsupported: 'star', values: [txp2gene: 't2g.tsv'], warning: true],
+    ]
+
+    rules.each { rule ->
+        test("${rule.id}: diagnose parameters for ${rule.unsupported}") {
+            when {
+                params {
+                    aligner = rule.unsupported
+                    rule.values.each { parameter, value -> delegate[parameter] = value }
+                }
+            }
+            then {
+                assert function.success == (rule.warning == true)
+                def output = rule.warning ? path("${test.metaDir}/nextflow.log").readLines() : function.stdout + function.stderr
+                rule.values.keySet().each { parameter ->
+                    assert output.any { it.contains("--${parameter} has no effect with --aligner ${rule.unsupported}") }
+                }
+            }
+        }
+
+        test("${rule.id}: accept the same parameters for ${rule.supported}") {
+            when {
+                params {
+                    aligner = rule.supported
+                    rule.values.each { parameter, value -> delegate[parameter] = value }
+                }
+            }
+            then {
+                assert function.success
+                assert !path("${test.metaDir}/nextflow.log").readLines().any { it.contains('has no effect with --aligner') }
+            }
+        }
+    }
+
+    test('accept default-valued options and skip flags for other aligners without warnings') {
+        when {
+            params {
+                aligner = 'cellranger'
+                star_feature = 'Gene'
+                kb_workflow = 'standard'
+                simpleaf_umi_resolution = 'cr-like'
+                remove_doublets = false
+                star_ignore_sjdbgtf = false
+                skip_qcatch = true
+                skip_cellrangermulti_vdjref = true
+                skip_cellranger_renaming = true
+            }
+        }
+        then {
+            assert function.success
+            def output = path("${test.metaDir}/nextflow.log").readLines()
+            assert !output.any { it.contains('has no effect with --aligner') }
+            assert !output.any { it.contains('Access to undefined parameter') }
+        }
+    }
+
+    test('diagnose an explicit override of an iGenomes attribute') {
+        when {
+            params {
+                aligner = 'simpleaf'
+                genome = 'validation_fixture'
+                genomes = [validation_fixture: [star: 'genome_index']]
+                star_index = 'explicit_index'
+            }
+        }
+        then {
+            assert function.failed
+            assert path("${test.metaDir}/nextflow.log").readLines().any { it.contains('--star_index has no effect with --aligner simpleaf') }
+        }
+    }
+}

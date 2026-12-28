@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Features
 
-- Reject parameters that do not apply to the selected aligner and warn when `--txp2gene` is unused ([#490](https://github.com/nf-core/scrnaseq/issues/490)).
+- Reject parameters that do not apply to the selected aligner, warn when `--txp2gene` is unused, and leave `skip_*` flags unaffected ([#490](https://github.com/nf-core/scrnaseq/issues/490); [#657](https://github.com/nf-core/scrnaseq/pull/657)).
 - Extend `--save_align_intermeds false` to omit Simpleaf collated RAD files from published results ([#178](https://github.com/nf-core/scrnaseq/issues/178)).
 
 - Add the `--gff` parameter to allow the user to specify a GFF file as a reference (instead of a GTF file) ([#451](https://github.com/nf-core/scrnaseq/pull/451))

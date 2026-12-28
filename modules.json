@@ -72,7 +72,7 @@
                     },
                     "custom/mtx2h5ad": {
                         "branch": "master",
-                        "git_sha": "7df7b960fcccb63920a369ee817b26f3893d5b42",
+                        "git_sha": "8fa619b0dc2c8cbac8152676e5650339f815e884",
                         "installed_by": ["modules"]
                     },
                     "fastqc": {
@@ -176,7 +176,7 @@
                     },
                     "utils_nfschema_plugin": {
                         "branch": "master",
-                        "git_sha": "a7b27fd25bfa8dcc07d299e88bd790585901a436",
+                        "git_sha": "63ae4862970211aa03d0b296b0360db469565082",
                         "installed_by": ["subworkflows"]
                     }
                 }

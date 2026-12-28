@@ -8,7 +8,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Features
 
 - Extend `--save_align_intermeds false` to omit Simpleaf collated RAD files from published results ([#178](https://github.com/nf-core/scrnaseq/issues/178)).
-
 - Add the `--gff` parameter to allow the user to specify a GFF file as a reference (instead of a GTF file) ([#451](https://github.com/nf-core/scrnaseq/pull/451))
 - Allow multiple custom barcode whitelist files with `--barcode_whitelist`, supplied as a comma-separated list ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
 - Support STARsolo Smart-seq input through `--manifest`, a tab-separated file listing read 1, read 2, and cell ID for each cell ([#590](https://github.com/nf-core/scrnaseq/pull/590)).
@@ -19,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Chore
 
 - Stop adding the input samplesheet columns to the combined h5ad files. They were empty (`nan`) since v2.6.0, and each cell already records its sample in `obs["sample"]` ([#658](https://github.com/nf-core/scrnaseq/pull/658)).
+- Remove obsolete resource and validation parameters from test profiles and use the existing `process.resourceLimits` settings. Upgrade `nf-schema` to `3.1.0`, `nft-utils` to `2.0.1`, and `nf-slack` to `0.5.1` ([#654](https://github.com/nf-core/scrnaseq/issues/654)).
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
 - Move protocol lookup from `Utils.groovy` to a native Nextflow function ([#652](https://github.com/nf-core/scrnaseq/pull/652)).
 - Remove unused pipeline-level scripts `generate_lib_csv.py`, `postprocessing.r` and `t2g.py` ([#639](https://github.com/nf-core/scrnaseq/issues/639)).
@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
+- Update the `custom/mtx2h5ad` module to standardize annotations across aligners ([#655](https://github.com/nf-core/scrnaseq/pull/655)).
 - Update the `cellranger/multi` module to preserve `_R1_` tokens in sample names when validating paired FASTQ filenames ([#582](https://github.com/nf-core/scrnaseq/issues/582)).
 - Fix `--star_ignore_sjdbgtf`, which failed parameter validation as a boolean and crashed `STAR_STARSOLO` with a null path; it now runs STARsolo without `--sjdbGTFfile` ([#632](https://github.com/nf-core/scrnaseq/pull/632)).
 - Fix `--aligner star --star_feature GeneFull` by updating the `star/starsolo` module (its version is now reported as `starsolo`) and passing the GeneFull matrices downstream ([#628](https://github.com/nf-core/scrnaseq/pull/628)).

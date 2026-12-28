@@ -92,10 +92,6 @@ workflow SCRNASEQ {
         log.warn("Both GTF and GFF files are provided. GTF file will be used.")
     }
 
-    // samplesheet - this is passed to the MTX conversion functions to add metadata to the
-    // AnnData objects.
-    ch_input = file(params.input)
-
     //kallisto params
     ch_kallisto_index = kallisto_index ? channel.value(file(kallisto_index, checkIfExists: true)) : []
     kb_t1c            = params.kb_t1c  ? file(params.kb_t1c, checkIfExists: true)  : []
@@ -353,7 +349,7 @@ workflow SCRNASEQ {
     //
     H5AD_CONCAT_CONVERT_ANNDATA (
         ch_h5ads,
-        params.aligner == "cellrangermulti" ? [] : ch_input,
+        [],
         ['input_type']
     )
 

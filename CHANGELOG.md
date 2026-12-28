@@ -17,12 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
+- Stop adding the input samplesheet columns to the combined h5ad files. They were empty (`nan`) since v2.6.0, and each cell already records its sample in `obs["sample"]` ([#658](https://github.com/nf-core/scrnaseq/pull/658)).
 - Remove obsolete resource and validation parameters from test profiles and use the existing `process.resourceLimits` settings. Upgrade `nf-schema` to `3.1.0`, `nft-utils` to `2.0.1`, and `nf-slack` to `0.5.1` ([#654](https://github.com/nf-core/scrnaseq/issues/654)).
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
 - Move protocol lookup from `Utils.groovy` to a native Nextflow function ([#652](https://github.com/nf-core/scrnaseq/pull/652)).
 - Remove unused pipeline-level scripts `generate_lib_csv.py`, `postprocessing.r` and `t2g.py` ([#639](https://github.com/nf-core/scrnaseq/issues/639)).
 - Update the local `prepare_genome` subworkflow to nf-core conventions, document its interface in `meta.yml`, and add nf-tests for compressed references and optional inputs ([#641](https://github.com/nf-core/scrnaseq/pull/641)).
-- Replace local `concat_h5ad` module with `anndata/concat` module from nf-core ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
+- Replace local `concat_h5ad` module with `anndata/concat` module from nf-core. In the combined h5ad files, `obs["sample"]` now holds the sample name (e.g. `Sample_X`) instead of `Sample_X_raw`, and cell barcodes end in `_Sample_X_raw_matrix` instead of `_Sample_X_raw` ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Replace local `mtx_to_h5ad` module with `custom/mtx2h5ad` module from nf-core ([#614](https://github.com/nf-core/scrnaseq/pull/614)).
 - Remove the unused Kallisto Python template left over from the local `mtx_to_h5ad` module.
 - Replace the local Kallisto subworkflow with `nf-core/fastq_quant_kallistobustools` and add a pipeline test for `--kb_workflow nac`. [#610](https://github.com/nf-core/scrnaseq/pull/610)
@@ -41,7 +42,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Update the `custom/mtx2h5ad` module to standardize annotations across aligners ([#655](https://github.com/nf-core/scrnaseq/pull/655)).
 - Update the `cellranger/multi` module to preserve `_R1_` tokens in sample names when validating paired FASTQ filenames ([#582](https://github.com/nf-core/scrnaseq/issues/582)).
-- Fix samplesheet metadata being empty (`nan`) in the combined h5ad files, because sample names did not match the samplesheet ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
 - Fix `--star_ignore_sjdbgtf`, which failed parameter validation as a boolean and crashed `STAR_STARSOLO` with a null path; it now runs STARsolo without `--sjdbGTFfile` ([#632](https://github.com/nf-core/scrnaseq/pull/632)).
 - Fix `--aligner star --star_feature GeneFull` by updating the `star/starsolo` module (its version is now reported as `starsolo`) and passing the GeneFull matrices downstream ([#628](https://github.com/nf-core/scrnaseq/pull/628)).
 - Require a supported `feature_type` on every input samplesheet row for `cellrangermulti` ([#461](https://github.com/nf-core/scrnaseq/issues/461)).

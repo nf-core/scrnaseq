@@ -6,7 +6,6 @@ lint:
     - .github/ISSUE_TEMPLATE/bug_report.yml
     - .github/workflows/branch.yml
     - .github/workflows/linting.yml
-  schema_params: false
   template_strings: false
 nf_core_version: 4.2.2
 repository_type: pipeline

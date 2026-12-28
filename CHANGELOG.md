@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
-- Stop adding the input samplesheet columns to the combined h5ad files. They were empty (`nan`) since v2.6.0, and each cell already records its sample in `obs["sample"]` ([#637](https://github.com/nf-core/scrnaseq/issues/637)).
+- Stop adding the input samplesheet columns to the combined h5ad files. They were empty (`nan`) since v2.6.0, and each cell already records its sample in `obs["sample"]` ([#658](https://github.com/nf-core/scrnaseq/pull/658)).
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
 - Move protocol lookup from `Utils.groovy` to a native Nextflow function ([#652](https://github.com/nf-core/scrnaseq/pull/652)).
 - Remove unused pipeline-level scripts `generate_lib_csv.py`, `postprocessing.r` and `t2g.py` ([#639](https://github.com/nf-core/scrnaseq/issues/639)).

@@ -27,22 +27,22 @@
                     },
                     "cellranger/count": {
                         "branch": "master",
-                        "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
+                        "git_sha": "6fa953c7622fcc0a346030d96530d41e1ed137b0",
                         "installed_by": ["modules"]
                     },
                     "cellranger/mkgtf": {
                         "branch": "master",
-                        "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
+                        "git_sha": "6d33a6098bad1220a23d8ebebeaef4431457142d",
                         "installed_by": ["modules"]
                     },
                     "cellranger/mkref": {
                         "branch": "master",
-                        "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
+                        "git_sha": "6d33a6098bad1220a23d8ebebeaef4431457142d",
                         "installed_by": ["modules"]
                     },
                     "cellranger/mkvdjref": {
                         "branch": "master",
-                        "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
+                        "git_sha": "ac76138a732011d67dae39404841b5a8e85f2517",
                         "installed_by": ["modules"]
                     },
                     "cellranger/multi": {

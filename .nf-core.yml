@@ -6,6 +6,8 @@ lint:
     - .github/ISSUE_TEMPLATE/bug_report.yml
     - .github/workflows/branch.yml
     - .github/workflows/linting.yml
+  nf_test_content:
+    - tests/main_pipeline_aligner_parameters.nf.test
   schema_params: false
   template_strings: false
 nf_core_version: 4.2.2

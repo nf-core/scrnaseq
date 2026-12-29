@@ -19,7 +19,7 @@ include { FASTQC_CHECK                                      } from '../subworkfl
 include { FASTQ_QUANT_KALLISTOBUSTOOLS                      } from '../subworkflows/nf-core/fastq_quant_kallistobustools'
 include { SIMPLEAF                                          } from '../subworkflows/local/simpleaf'
 include { STARSOLO                                          } from '../subworkflows/local/starsolo'
-include { CELLRANGER_ALIGN                                  } from "../subworkflows/local/align_cellranger"
+include { FASTQ_ALIGN_CELLRANGER                            } from "../subworkflows/nf-core/fastq_align_cellranger"
 include { CELLRANGER_MULTI_ALIGN                            } from "../subworkflows/local/align_cellrangermulti"
 include { CELLRANGERARC_ALIGN                               } from "../subworkflows/local/align_cellrangerarc"
 include { H5AD_REMOVEBACKGROUND_BARCODES_CELLBENDER_ANNDATA } from '../subworkflows/nf-core/h5ad_removebackground_barcodes_cellbender_anndata'
@@ -45,27 +45,47 @@ workflow SCRNASEQ {
     multiqc_logo                // val: path-like string (or null)
     multiqc_methods_description // val: path-like string (or null)
     outdir                      // val: string
+    input                       // val: path-like string
+    aligner                     // val: string
+    protocol                    // val: string
+    genome                      // val: string (or null)
+    genomes                     // val: map (or null)
+    barcode_whitelist           // val: string (or null)
+    manifest                    // val: path-like string (or null)
+    kb_t1c                      // val: path-like string (or null)
+    kb_t2c                      // val: path-like string (or null)
+    kb_workflow                 // val: string
+    simpleaf_umi_resolution     // val: string
+    star_feature                // val: string
+    star_ignore_sjdbgtf         // val: boolean (or null)
+    cellranger_multi_barcodes   // val: path-like string (or null)
+    cellrangerarc_config        // val: path-like string (or null)
+    save_align_intermeds        // val: boolean
+    skip_fastqc                 // val: boolean
+    skip_qcatch                 // val: boolean
+    skip_cellbender             // val: boolean
+    skip_multiqc                // val: boolean
 
     main:
     ch_multiqc_files = channel.empty()
     ch_versions      = channel.empty()
     ch_mtx_matrices  = channel.empty()
 
-    protocol_config = getProtocol(params.aligner, params.protocol)
-    if (protocol_config['protocol'] == 'auto' && params.aligner !in ["cellranger", "cellrangerarc", "cellrangermulti"]) {
+    protocol_config = getProtocol(aligner, protocol)
+    if (protocol_config['protocol'] == 'auto' && aligner !in ["cellranger", "cellrangerarc", "cellrangermulti"]) {
         error "Only cellranger supports `protocol = 'auto'`. Please specify the protocol manually!"
     }
 
     // Get qcatch chemistry for simpleaf QC (derived from the simpleaf protocol; null if unmapped)
-    qcatch_chemistry = params.aligner == "simpleaf" ? protocol_config['qcatch_protocol'] : null
+    qcatch_chemistry = aligner == "simpleaf" ? protocol_config['qcatch_protocol'] : null
 
     // general input and params
     ch_transcript_fasta     = transcript_fasta ? file(transcript_fasta, checkIfExists: true) : []
     ch_motifs               = motifs           ? file(motifs, checkIfExists: true)           : []
     ch_txp2gene             = txp2gene         ? file(txp2gene, checkIfExists: true)         : []
-    ch_manifest             = channel.value(params.manifest ? file(params.manifest, checkIfExists: true) : [])
+    ch_manifest             = channel.value(manifest ? file(manifest, checkIfExists: true) : [])
 
-    whitelist_files = resolveBarcodeWhitelists(params.barcode_whitelist, protocol_config, projectDir)
+    whitelist_files = resolveBarcodeWhitelists(barcode_whitelist, protocol_config, projectDir)
     // Decompress each gzip file independently, then restore the original whitelist order.
     ch_whitelist_files = channel.fromList(whitelist_files.withIndex().collect { whitelist, index ->
         [[id: "whitelist_${index}", order: index], whitelist]
@@ -94,18 +114,18 @@ workflow SCRNASEQ {
 
     // samplesheet - this is passed to the MTX conversion functions to add metadata to the
     // AnnData objects.
-    ch_input = file(params.input)
+    ch_input = file(input)
 
     //kallisto params
     ch_kallisto_index = kallisto_index ? channel.value(file(kallisto_index, checkIfExists: true)) : []
-    kb_t1c            = params.kb_t1c  ? file(params.kb_t1c, checkIfExists: true)  : []
-    kb_t2c            = params.kb_t2c  ? file(params.kb_t2c, checkIfExists: true)  : []
+    ch_kb_t1c         = kb_t1c ? file(kb_t1c, checkIfExists: true) : []
+    ch_kb_t2c         = kb_t2c ? file(kb_t2c, checkIfExists: true) : []
 
     //simpleaf params
     ch_simpleaf_index   = simpleaf_index ? file(simpleaf_index, checkIfExists: true) : []
 
     //star params
-    star_index_legacy = isStarIndexLegacy(params.genome, params.genomes, star_index) ?: false
+    star_index_legacy = isStarIndexLegacy(genome, genomes, star_index) ?: false
     star_index        = star_index ? file(star_index, checkIfExists: true) : null
 
     //cellranger params
@@ -113,14 +133,14 @@ workflow SCRNASEQ {
 
     //cellrangermulti params
     cellranger_vdj_index = cellranger_vdj_index             ? file(cellranger_vdj_index, checkIfExists: true)             : []
-    ch_multi_samplesheet = params.cellranger_multi_barcodes ? file(params.cellranger_multi_barcodes, checkIfExists: true) : []
+    ch_multi_samplesheet = cellranger_multi_barcodes ? file(cellranger_multi_barcodes, checkIfExists: true) : []
     empty_file           = file("$projectDir/assets/EMPTY", checkIfExists: true)
 
     // cellrangerarc params
-    ch_cellrangerarc_config = params.cellrangerarc_config ? file(params.cellrangerarc_config)          : []
+    ch_cellrangerarc_config = cellrangerarc_config ? file(cellrangerarc_config)          : []
 
     // Run FastQC
-    if (!params.skip_fastqc) {
+    if (!skip_fastqc) {
         FASTQC_CHECK ( ch_fastq )
         ch_multiqc_files = ch_multiqc_files.mix(FASTQC_CHECK.out.fastqc_multiqc.flatten())
     }
@@ -132,22 +152,22 @@ workflow SCRNASEQ {
         fasta,
         gtf,
         gff,
-        gtfSourceFixNeeded(params.aligner, params.genome, params.genomes, gtf)
+        gtfSourceFixNeeded(aligner, genome, genomes, gtf)
     )
     ch_genome_fasta = PREPARE_GENOME.out.fasta
     ch_genome_gtf   = PREPARE_GENOME.out.gtf
 
     // Run kallisto bustools pipeline
-    if (params.aligner == "kallisto") {
+    if (aligner == "kallisto") {
         FASTQ_QUANT_KALLISTOBUSTOOLS(
             ch_genome_fasta,
             ch_genome_gtf,
             ch_kallisto_index,
             ch_txp2gene,
-            kb_t1c,
-            kb_t2c,
+            ch_kb_t1c,
+            ch_kb_t2c,
             protocol_config['protocol'],
-            params.kb_workflow,
+            kb_workflow,
             ch_fastq
         )
         ch_mtx_matrices = ch_mtx_matrices.mix( FASTQ_QUANT_KALLISTOBUSTOOLS.out.counts_raw, FASTQ_QUANT_KALLISTOBUSTOOLS.out.counts_filtered )
@@ -157,7 +177,7 @@ workflow SCRNASEQ {
     ch_simpleaf_publish = channel.empty()
 
     // Run simpleaf pipeline
-    if ( params.aligner == "simpleaf" ) {
+    if ( aligner == "simpleaf" ) {
 
         SIMPLEAF(
             ch_genome_fasta,
@@ -168,12 +188,12 @@ workflow SCRNASEQ {
             ch_barcode_whitelist,
             protocol_config['protocol'],
             qcatch_chemistry,
-            params.skip_qcatch,
-            params.simpleaf_umi_resolution,
+            skip_qcatch,
+            simpleaf_umi_resolution,
             ch_fastq,
             [] // for existing map dir; not applicable
         )
-        if (!params.save_align_intermeds) {
+        if (!save_align_intermeds) {
             ch_simpleaf_publish = SIMPLEAF.out.quant.map { meta, quant_dir ->
                 [meta, files("${quant_dir}/*", type: 'any').findAll { quant_file -> !quant_file.name.startsWith('map.collated.rad') }]
             }
@@ -191,7 +211,7 @@ workflow SCRNASEQ {
     }
 
     // Run STARSolo pipeline
-    if (params.aligner == "star") {
+    if (aligner == "star") {
         STARSOLO(
             ch_genome_fasta,
             ch_genome_gtf,
@@ -200,9 +220,9 @@ workflow SCRNASEQ {
             protocol_config['protocol'],
             ch_barcode_whitelist,
             ch_fastq,
-            params.star_feature,
+            star_feature,
             protocol_config.get('extra_args', ""),
-            params.star_ignore_sjdbgtf.toString().toBoolean(),
+            star_ignore_sjdbgtf.toString().toBoolean(),
             ch_manifest
         )
         ch_multiqc_files = ch_multiqc_files.mix(STARSOLO.out.for_multiqc)
@@ -210,22 +230,34 @@ workflow SCRNASEQ {
     }
 
     // Run cellranger pipeline
-    if (params.aligner == "cellranger") {
-        CELLRANGER_ALIGN(
-            ch_genome_fasta,
+    if (aligner == "cellranger") {
+        assert ch_cellranger_index || (fasta && (gtf || gff)):
+            "Must provide either a cellranger index or both a fasta file ('--fasta') and a gtf ('--gtf') or gff ('--gff') file."
+
+        ch_cellranger_reads = ch_fastq.map { meta, reads ->
+            tuple(meta + [chemistry: protocol_config['protocol'], gem: meta.id, samples: [meta.id]], reads)
+        }
+        FASTQ_ALIGN_CELLRANGER(
+            ch_cellranger_reads,
+            ch_cellranger_index ? [] : ch_genome_fasta.map { meta, fasta_file -> tuple(meta + [id: 'cellranger'], fasta_file) },
             ch_genome_gtf,
-            ch_cellranger_index,
-            ch_fastq,
-            protocol_config['protocol']
+            ch_cellranger_index
         )
-        ch_mtx_matrices = ch_mtx_matrices.mix( CELLRANGER_ALIGN.out.cellranger_matrices_raw, CELLRANGER_ALIGN.out.cellranger_matrices_filtered )
-        ch_multiqc_files = ch_multiqc_files.mix(CELLRANGER_ALIGN.out.cellranger_out.map {
-            _meta, outs -> outs.findAll{ summary -> summary.name == "web_summary.html"}
+        // The converter reads the HDF5 matrices from the full Cell Ranger output.
+        ch_mtx_matrices = ch_mtx_matrices.mix(FASTQ_ALIGN_CELLRANGER.out.outs.flatMap { meta, outs ->
+            (outs instanceof List ? outs : [outs])
+                .findAll { output_file -> output_file.name in ['raw_feature_bc_matrix.h5', 'filtered_feature_bc_matrix.h5'] }
+                .collect { matrix ->
+                    tuple(meta + [input_type: matrix.name.startsWith('raw_') ? 'raw' : 'filtered'], [matrix])
+                }
+        })
+        ch_multiqc_files = ch_multiqc_files.mix(FASTQ_ALIGN_CELLRANGER.out.outs.map {
+            _meta, outs -> outs.findAll { summary -> summary.name == "web_summary.html" }
         })
     }
 
     // Run cellrangerarc pipeline
-    if (params.aligner == "cellrangerarc") {
+    if (aligner == "cellrangerarc") {
         CELLRANGERARC_ALIGN(
             ch_genome_fasta,
             ch_genome_gtf,
@@ -238,7 +270,7 @@ workflow SCRNASEQ {
     }
 
     // Run cellrangermulti pipeline
-    if (params.aligner == 'cellrangermulti') {
+    if (aligner == 'cellrangermulti') {
 
         // parse the input data to generate a collected channel per sample, which will have
         // the metadata and data for each data-type of every sample.
@@ -254,7 +286,7 @@ workflow SCRNASEQ {
             // add cellranger options that are currently handled by pipeline, coming from samplesheet
             // the module parses them from the 'gex' options
             if (meta.feature_type.toString() == 'gex') {
-                parsed_meta.options['create-bam'] = params.save_align_intermeds  // force bam creation -- param required by cellranger multi
+                parsed_meta.options['create-bam'] = save_align_intermeds  // force bam creation -- param required by cellranger multi
                 if (meta.expected_cells) { parsed_meta.options['expect-cells'] = meta.expected_cells }
                 parsed_meta.options['chemistry'] = protocol_config['protocol']
             }
@@ -316,15 +348,15 @@ workflow SCRNASEQ {
         ch_mtx_matrices.map { meta, mtx ->
             [meta, mtx, meta.input_type] },
         ch_txp2gene,
-        params.aligner,
-        params.kb_workflow
+        aligner,
+        kb_workflow
     )
     ch_h5ads = CUSTOM_MTX2H5AD.out.h5ad
 
     //
     // SUBWORKFLOW: Run cellbender remove background subworkflow
     //
-    if ( !params.skip_cellbender && !(params.aligner in ['cellrangerarc']) ) {
+    if ( !skip_cellbender && !(aligner in ['cellrangerarc']) ) {
         // module should only run on the raw matrices thus, filter-out the filtered result of the aligners that can produce it
         H5AD_REMOVEBACKGROUND_BARCODES_CELLBENDER_ANNDATA (
             ch_h5ads
@@ -341,7 +373,7 @@ workflow SCRNASEQ {
     //
     H5AD_CONCAT_CONVERT_ANNDATA (
         ch_h5ads,
-        params.aligner == "cellrangermulti" ? [] : ch_input,
+        aligner == "cellrangermulti" ? [] : ch_input,
         ['input_type']
     )
 
@@ -374,12 +406,12 @@ workflow SCRNASEQ {
             newLine: true
         )
 
-    if (!params.skip_multiqc) {
+    if (!skip_multiqc) {
         //
         // MODULE: MultiQC
         //
         ch_multiqc_files = ch_multiqc_files.mix(ch_collated_versions)
-        def ch_summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+        def ch_summary_params = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
         def ch_workflow_summary = channel.value(paramsSummaryMultiqc(ch_summary_params))
         ch_multiqc_files = ch_multiqc_files.mix(ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
         def ch_multiqc_custom_methods_description = multiqc_methods_description

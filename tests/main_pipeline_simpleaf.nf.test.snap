@@ -32,7 +32,7 @@
                     "python": "3.14.5"
                 },
                 "GUNZIP_WHITELIST": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "SIMPLEAF_INDEX": {
                     "alevin-fry": "0.18.3",

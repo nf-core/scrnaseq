@@ -71,6 +71,26 @@ workflow NFCORE_SCRNASEQ {
     multiqc_logo                 // val: path-like string (or null)
     multiqc_methods_description  // val: path-like string (or null)
     outdir                       // val: string
+    input                        // val: path-like string
+    aligner                      // val: string
+    protocol                     // val: string
+    genome                       // val: string (or null)
+    genomes                      // val: map (or null)
+    barcode_whitelist            // val: string (or null)
+    manifest                     // val: path-like string (or null)
+    kb_t1c                       // val: path-like string (or null)
+    kb_t2c                       // val: path-like string (or null)
+    kb_workflow                  // val: string
+    simpleaf_umi_resolution      // val: string
+    star_feature                 // val: string
+    star_ignore_sjdbgtf          // val: boolean (or null)
+    cellranger_multi_barcodes    // val: path-like string (or null)
+    cellrangerarc_config         // val: path-like string (or null)
+    save_align_intermeds         // val: boolean
+    skip_fastqc                  // val: boolean
+    skip_qcatch                  // val: boolean
+    skip_cellbender              // val: boolean
+    skip_multiqc                 // val: boolean
 
     main:
 
@@ -94,6 +114,26 @@ workflow NFCORE_SCRNASEQ {
         multiqc_logo,
         multiqc_methods_description,
         outdir,
+        input,
+        aligner,
+        protocol,
+        genome,
+        genomes,
+        barcode_whitelist,
+        manifest,
+        kb_t1c,
+        kb_t2c,
+        kb_workflow,
+        simpleaf_umi_resolution,
+        star_feature,
+        star_ignore_sjdbgtf,
+        cellranger_multi_barcodes,
+        cellrangerarc_config,
+        save_align_intermeds,
+        skip_fastqc,
+        skip_qcatch,
+        skip_cellbender,
+        skip_multiqc,
     )
     emit:
     simpleaf_quant = SCRNASEQ.out.simpleaf_quant
@@ -143,6 +183,26 @@ workflow {
         params.multiqc_logo,
         params.multiqc_methods_description,
         params.outdir,
+        params.input,
+        params.aligner,
+        params.protocol,
+        params.genome,
+        params.genomes,
+        params.barcode_whitelist,
+        params.manifest,
+        params.kb_t1c,
+        params.kb_t2c,
+        params.kb_workflow,
+        params.simpleaf_umi_resolution,
+        params.star_feature,
+        params.star_ignore_sjdbgtf,
+        params.cellranger_multi_barcodes,
+        params.cellrangerarc_config,
+        params.save_align_intermeds,
+        params.skip_fastqc,
+        params.skip_qcatch,
+        params.skip_cellbender,
+        params.skip_multiqc,
     )
     //
     // SUBWORKFLOW: Run completion tasks

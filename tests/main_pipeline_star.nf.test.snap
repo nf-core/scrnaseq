@@ -31,11 +31,11 @@
                     "python": "3.14.5"
                 },
                 "GUNZIP_WHITELIST": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "STAR_GENOMEGENERATE": {
                     "gawk": "5.1.0",
-                    "samtools": 1.21,
+                    "samtools": "1.21",
                     "star": "2.7.11b"
                 },
                 "STAR_STARSOLO": {
@@ -298,11 +298,11 @@
                     "python": "3.14.5"
                 },
                 "GUNZIP_WHITELIST": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "STAR_GENOMEGENERATE": {
                     "gawk": "5.1.0",
-                    "samtools": 1.21,
+                    "samtools": "1.21",
                     "star": "2.7.11b"
                 },
                 "STAR_STARSOLO": {
@@ -565,11 +565,11 @@
                     "python": "3.14.5"
                 },
                 "GUNZIP_WHITELIST": {
-                    "gunzip": 1.13
+                    "gunzip": "1.13"
                 },
                 "STAR_GENOMEGENERATE": {
                     "gawk": "5.1.0",
-                    "samtools": 1.21,
+                    "samtools": "1.21",
                     "star": "2.7.11b"
                 },
                 "STAR_STARSOLO": {

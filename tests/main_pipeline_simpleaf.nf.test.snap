@@ -195,18 +195,18 @@
                 "multiqc_citations.txt:md5,4c806e63a283ec1b7e78cdae3a923d4f",
                 "multiqc_fastqc.txt:md5,b0144c2648616b02302e9a019f247ad4",
                 "multiqc_general_stats.txt:md5,dac8af62b04fd0880801f5d5c503c472",
-                "Sample_X_raw_matrix.h5ad:md5,3ab67de779e8f29269a80d532df030a9",
-                "Sample_X_raw_matrix.sce.rds:md5,7d6f5e9089538a639818dee048a4ad5b",
-                "Sample_X_raw_matrix.seurat.rds:md5,33599ca454c4e2c1306479d946fe98db",
-                "Sample_Y_raw_matrix.h5ad:md5,8ee1b79652c5571684c9083c9d89a7c2",
-                "Sample_Y_raw_matrix.sce.rds:md5,fb743e1c52380b2d7dd4808672f26928",
-                "Sample_Y_raw_matrix.seurat.rds:md5,57b4eef60320afb44703d8c7f03d73f9"
+                "Sample_X_raw_matrix.h5ad:md5,876970285601710bc433e94242c74059",
+                "Sample_X_raw_matrix.sce.rds:md5,ee72c9ee6c16df3c55f8f4dffdc84594",
+                "Sample_X_raw_matrix.seurat.rds:md5,dcc5a9a11ec41ff11ae18fe7e6686059",
+                "Sample_Y_raw_matrix.h5ad:md5,a9f1fd8615efd5b874aed23b07180c5d",
+                "Sample_Y_raw_matrix.sce.rds:md5,537467e45f096c2ac00c0209dd4fa1fb",
+                "Sample_Y_raw_matrix.seurat.rds:md5,1f54904a67918b722818c8284fdea268"
             ]
         ],
-        "timestamp": "2026-12-15T18:12:43.18682915",
+        "timestamp": "2026-12-29T14:36:30.595839708",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.5"
         }
     }
 }

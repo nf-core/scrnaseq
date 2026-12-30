@@ -83,6 +83,8 @@ Other aligner options for running the pipeline are:
   - `--aligner cellranger`
 - [Cellranger Multi](https://www.10xgenomics.com/support/software/cell-ranger/latest/analysis/running-pipelines/cr-5p-multi#what) to perform the alignment and downstream analysis of samples with multiple libraries at the same time using Feature Barcode technology that enables simultaneous profiling of the V(D)J repertoire, cell surface protein, antigen, and gene expression (GEX) data.
 
+Set only analysis options supported by the selected `--aligner`. The pipeline reports incompatible options together before starting analysis. For example, `--star_index` is rejected with simpleaf, and `--barcode_whitelist` is supported only by simpleaf and STARsolo. `--txp2gene` is supported by simpleaf and Kallisto; other aligners produce a warning instead of an error. Reference values that match the selected `--genome` entry and options left at their defaults do not trigger these diagnostics. Aligner compatibility checks never reject `skip_*` flags: for example, `--skip_qcatch` is accepted with STARsolo because QCatch does not run with that aligner.
+
 ### If using cellranger
 
 This pipeline automatically renames input FASTQ files to follow the

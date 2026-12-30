@@ -1,0 +1,54 @@
+nextflow_pipeline {
+
+    name "Test early aligner parameter validation"
+    script "main.nf"
+    tag "validation"
+    tag "aligner_parameters"
+
+    test('aggregate errors across aligners with schema validation disabled') {
+        when {
+            params {
+                outdir = "$outputDir"
+                aligner = 'cellranger'
+                validate_params = false
+                star_feature = 'GeneFull'
+                skip_qcatch = true
+                kb_workflow = 'lamanno'
+            }
+        }
+        then {
+            assert workflow.failed
+            assert workflow.trace.tasks().isEmpty()
+            def output = workflow.stdout + workflow.stderr
+            ['star_feature', 'kb_workflow'].each { parameter ->
+                assert output.any { it.contains("--${parameter} has no effect with --aligner cellranger") }
+            }
+            assert !output.any { it.contains('--skip_qcatch has no effect') }
+        }
+    }
+
+    ['simpleaf', 'star'].each { selectedAligner ->
+        test("do not diagnose automatically populated iGenomes parameters with ${selectedAligner}") {
+            when {
+                params {
+                    outdir = "$outputDir"
+                    aligner = selectedAligner
+                    genome = 'validation_fixture'
+                    genomes = [validation_fixture: [
+                        star: 'star_index', simpleaf: 'simpleaf_index', kallisto: 'kallisto_index',
+                        cellranger: 'cellranger_index', cellranger_vdj: 'vdj_index', txp2gene: 't2g.tsv',
+                        transcript_fasta: 'transcripts.fa', motifs: 'motifs.txt',
+                    ]]
+                    validate_params = false
+                    protocol = 'auto'
+                }
+            }
+            then {
+                assert workflow.failed
+                def output = workflow.stdout + workflow.stderr
+                assert output.any { it.contains("Only cellranger supports `protocol = 'auto'`") }
+                assert !output.any { it.contains('has no effect with --aligner') }
+            }
+        }
+    }
+}

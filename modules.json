@@ -27,22 +27,22 @@
                     },
                     "cellranger/count": {
                         "branch": "master",
-                        "git_sha": "6d33a6098bad1220a23d8ebebeaef4431457142d",
-                        "installed_by": ["fastq_align_cellranger", "modules"]
+                        "git_sha": "6fa953c7622fcc0a346030d96530d41e1ed137b0",
+                        "installed_by": ["fastq_align_cellranger"]
                     },
                     "cellranger/mkgtf": {
                         "branch": "master",
                         "git_sha": "6d33a6098bad1220a23d8ebebeaef4431457142d",
-                        "installed_by": ["fastq_align_cellranger", "modules"]
+                        "installed_by": ["fastq_align_cellranger"]
                     },
                     "cellranger/mkref": {
                         "branch": "master",
                         "git_sha": "6d33a6098bad1220a23d8ebebeaef4431457142d",
-                        "installed_by": ["fastq_align_cellranger", "modules"]
+                        "installed_by": ["fastq_align_cellranger"]
                     },
                     "cellranger/mkvdjref": {
                         "branch": "master",
-                        "git_sha": "1c45397a5eaae632234d32a6608731456033091a",
+                        "git_sha": "ac76138a732011d67dae39404841b5a8e85f2517",
                         "installed_by": ["modules"]
                     },
                     "cellranger/multi": {
@@ -97,7 +97,7 @@
                     },
                     "kallistobustools/count": {
                         "branch": "master",
-                        "git_sha": "4091d2d945b46c49c432b1c2d99eec1e31c6d021",
+                        "git_sha": "f8506b6a7ad894b1d42984b01d18bcade4147d4d",
                         "installed_by": ["fastq_quant_kallistobustools", "modules"]
                     },
                     "kallistobustools/ref": {
@@ -122,7 +122,7 @@
                     },
                     "simpleaf/quant": {
                         "branch": "master",
-                        "git_sha": "b803b92468c50da729e14f9fe2edab7cd3cf9ba2",
+                        "git_sha": "f8506b6a7ad894b1d42984b01d18bcade4147d4d",
                         "installed_by": ["modules"]
                     },
                     "star/genomegenerate": {
@@ -132,7 +132,7 @@
                     },
                     "star/starsolo": {
                         "branch": "master",
-                        "git_sha": "bf86fafe56ce34225317ddcd54a3e7649462ec3b",
+                        "git_sha": "f8506b6a7ad894b1d42984b01d18bcade4147d4d",
                         "installed_by": ["modules"]
                     },
                     "unzip": {

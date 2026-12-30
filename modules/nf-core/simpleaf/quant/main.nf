@@ -1,3 +1,6 @@
+// Copyright (c) the nf-core community under an open-source MIT license.
+// See https://github.com/nf-core/modules for full license, file patching instructions and upstream contributing.
+
 process SIMPLEAF_QUANT {
     tag "${meta.id ?: meta4.id}"
     label 'process_medium'
@@ -12,7 +15,7 @@ process SIMPLEAF_QUANT {
     // Input reads are expected to come as: [ meta, [ pair1_read1, pair1_read2, pair2_read1, pair2_read2 ] ]
     // Input array for a sample is created in the same order reads appear in samplesheet as pairs from replicates are appended to array.
     //
-    tuple val(meta), val(chemistry), path(reads)                        // chemistry and reads
+    tuple val(meta), val(chemistry), path(reads, stageAs: "fastq_???/*")// chemistry and reads
     tuple val(meta2), path(index), path(txp2gene)                       // index and t2g mapping
     tuple val(meta3), val(cell_filter), val(number_cb), path(cb_list)   // cell filtering strategy
     val resolution                                                      // UMI resolution

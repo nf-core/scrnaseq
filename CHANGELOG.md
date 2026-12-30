@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
+- Update nf-test from 0.9.4 to 0.9.5, expand test triggers to cover changes to configs and schemas and added a strict-syntax lint check in CI ([#666](https://github.com/nf-core/scrnaseq/pull/666)).
 - Update nf-core modules, including Cell Ranger, Kallisto/bustools, Simpleaf and STARsolo, and apply the upstream FASTQ staging and Cell Ranger error-handling updates ([#665](https://github.com/nf-core/scrnaseq/pull/665)).
 - Pass pipeline parameters explicitly from `main.nf` into `NFCORE_SCRNASEQ` and `SCRNASEQ` instead of accessing `params` directly in `workflows/scrnaseq.nf` ([#661](https://github.com/nf-core/scrnaseq/issues/661)).
 - Remove obsolete resource and validation parameters from test profiles and use the existing `process.resourceLimits` settings. Upgrade `nf-schema` to `3.1.0`, `nft-utils` to `2.0.1`, and `nf-slack` to `0.5.1` ([#654](https://github.com/nf-core/scrnaseq/issues/654)).

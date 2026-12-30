@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 
+- Update nf-core modules, including Cell Ranger, Kallisto/bustools, Simpleaf and STARsolo, and apply the upstream FASTQ staging and Cell Ranger error-handling updates ([#665](https://github.com/nf-core/scrnaseq/pull/665)).
 - Pass pipeline parameters explicitly from `main.nf` into `NFCORE_SCRNASEQ` and `SCRNASEQ` instead of accessing `params` directly in `workflows/scrnaseq.nf` ([#661](https://github.com/nf-core/scrnaseq/issues/661)).
 - Remove obsolete resource and validation parameters from test profiles and use the existing `process.resourceLimits` settings. Upgrade `nf-schema` to `3.1.0`, `nft-utils` to `2.0.1`, and `nf-slack` to `0.5.1` ([#654](https://github.com/nf-core/scrnaseq/issues/654)).
 - Replace local `h5ad_conversion` subworkflow with `h5ad_concat_convert_anndata` subworkflow from nf-core ([#648](https://github.com/nf-core/scrnaseq/pull/648)).
@@ -41,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
+- Fix the input file name collision with `--aligner` `star`, `kallisto` or `simpleaf` when a sample has FASTQ files with the same name from different sequencing runs [#623](https://github.com/nf-core/scrnaseq/issues/623).
 - Update the `custom/mtx2h5ad` module to standardize annotations across aligners ([#655](https://github.com/nf-core/scrnaseq/pull/655)).
 - Update the `cellranger/multi` module to preserve `_R1_` tokens in sample names when validating paired FASTQ filenames ([#582](https://github.com/nf-core/scrnaseq/issues/582)).
 - Fix samplesheet metadata being empty (`nan`) in the combined h5ad files, because sample names did not match the samplesheet ([#636](https://github.com/nf-core/scrnaseq/pull/636)).
